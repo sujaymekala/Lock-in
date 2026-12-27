@@ -1,0 +1,185 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lock In</title>
+<meta name="claude:search" content="Lock In is a study planner with a calendar, daily to-do lists and a full-screen focus timer with calm scenes, study tips and a plant that grows as you work.">
+<style>
+:root{color-scheme:dark;--bg:#14102b;--card:#221c45;--ink:#f6f3ff;--acc:#ff8fab;--on:#14102b;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 ui-rounded,system-ui,sans-serif}
+main{max-width:900px;margin:auto;padding:20px 16px;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+header{grid-column:1/-1}h1{margin:0;font-size:2.4rem;color:var(--acc)}
+.card{background:var(--card);border-radius:22px;padding:18px}
+button,input{font:inherit;color:inherit;border-radius:12px;border:1px solid #ffffff40;background:#ffffff14;padding:8px 12px}
+button{cursor:pointer}.go{background:var(--acc);color:var(--on);font-weight:700;border:0}
+#cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+#cal button{padding:8px 0}#cal .sel{background:var(--acc);color:var(--on)}#cal .has{text-decoration:underline 3px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>input[type=text],form input{flex:1;min-width:0}
+ul{list-style:none;padding:0}li{display:flex;gap:8px;margin:6px 0;align-items:center}li span{flex:1;overflow-wrap:anywhere}li.done span{text-decoration:line-through;opacity:.6}
+form{display:flex;gap:8px}
+#lock{position:fixed;inset:0;z-index:5;overflow:auto;text-align:center;padding:env(safe-area-inset-top,0) 16px env(safe-area-inset-bottom,0);color:#fff;background:var(--s) 0 0/300% 300%;animation:drift 20s ease infinite alternate}
+@keyframes drift{to{background-position:100% 100%}}
+#lock[hidden]{display:none}
+#side{margin:12px 0 0 auto;width:min(100%,260px);text-align:left;background:#0007;border-radius:16px;padding:10px 14px;max-height:30vh;overflow:auto}
+#time{font-size:clamp(4rem,18vw,9rem);font-weight:800;font-variant-numeric:tabular-nums;text-shadow:0 4px 20px #0008}
+#plant{font-size:4rem;line-height:1.3;transition:font-size 1s}select{font:inherit;color:#fff;background:#222;border-radius:12px;padding:8px}#own{width:90px}#garden{font-size:1.8rem;overflow-wrap:anywhere}#lock p{background:#0006;border-radius:12px;padding:8px 14px;max-width:520px;margin:10px auto}
+#lock .row{justify-content:center;margin:10px 0}#lock button{background:#0008}#lock .go{background:#fff;color:#111}
+@media(prefers-reduced-motion:reduce){#lock{animation:none}}
+body,button,input,select{font-family:Fredoka,ui-rounded,system-ui,sans-serif}
+:root{color-scheme:light;--bg:#fff0f6;--card:#ffffffcc;--ink:#3b2a5a;--acc:#b8417f;--on:#fff}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#1a1333;--card:#2a2150cc;--ink:#f6f0ff;--acc:#ffa6c9;--on:#241238}}
+body{background:radial-gradient(at 10% 0,#c9b6ff66,transparent 55%),radial-gradient(at 100% 30%,#a8e6cf66,transparent 50%),var(--bg);min-height:100vh}
+h1{text-align:center;font-size:3rem}header{text-align:center}
+.card{border-radius:30px;box-shadow:0 10px 30px #7a4fa022}
+button,input,select{border-radius:999px;border:2px solid #b69ce866}
+button{font-weight:600;box-shadow:0 4px 0 #8b6cc055;transition:transform .15s,box-shadow .15s,background .2s}
+button:hover{transform:translateY(-2px);box-shadow:0 6px 0 #8b6cc055}button:active{transform:translateY(3px);box-shadow:0 1px 0 #8b6cc055}
+#cal button{box-shadow:none;border-color:transparent}li button{padding:2px 10px}
+#lock{animation:fade .6s,drift 20s ease infinite alternate}@keyframes fade{from{opacity:0}}
+#lock button,#lock input,#lock select,#side,#lock p,summary{background:#ffffff22;border:1px solid #ffffff55;backdrop-filter:blur(12px);color:#fff}
+#lock select option{color:#222}#lock .go{background:#fff;color:#4b2a63}
+#ring{width:230px;height:230px;margin:10px auto;border-radius:50%;padding:10px;background:conic-gradient(#fff calc(var(--p,0)*1turn),#ffffff33 0)}
+#plant{height:100%;border-radius:50%;background:#1c103a}#custom #own{flex:0 0 120px}#plant svg{width:100%;height:100%}
+#plant .g{transform-box:fill-box;transform-origin:50% 100%;transition:transform .3s linear}
+#time{font-size:clamp(3.5rem,14vw,7rem)}
+summary{display:inline-block;padding:8px 18px;border-radius:999px;cursor:pointer;margin:8px}
+@media(prefers-reduced-motion:reduce){#lock{animation:none}button,#plant .g{transition:none}}
+@media(min-width:900px){#lock{padding-left:290px;padding-right:290px}
+#lock details{position:fixed;left:16px;top:16px;width:258px;max-height:calc(100% - 32px);overflow:auto;padding:8px;border-radius:26px;background:#0003;border:1px solid #ffffff33}
+#lock details .row{margin:8px 0}#lock details label,#lock details select{width:100%}#custom #own{flex:1 1 100%}#mins{flex-wrap:nowrap;gap:5px}#mins button{padding:8px 9px;white-space:nowrap}
+#side{position:fixed;right:16px;top:16px;margin:0;max-height:70vh}
+#ring{width:min(230px,28vh);height:min(230px,28vh);margin-top:4vh}#time{font-size:clamp(3.5rem,13vh,7rem)}}
+#lock summary{display:none}#lock details:not([open]){display:none}
+#lock details{position:fixed;left:16px;top:70px;width:258px;max-height:calc(100% - 150px);overflow:auto;padding:8px;border-radius:26px;background:#140c28e6;border:1px solid #ffffff33;z-index:2;text-align:center}
+#lock .round{position:fixed;width:46px;height:46px;padding:0;border-radius:50%;font-size:1.4rem;z-index:3}
+#gear{left:16px;top:16px}#back{left:16px;bottom:16px}#fwd{right:16px;bottom:16px}
+#lock #bgname{position:fixed;left:0;right:0;bottom:4px;margin:0 auto;background:none;border:0;font-size:.8rem;opacity:.8;pointer-events:none}
+#fx{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:-1}
+#fx i{position:absolute;font-style:normal;animation-timing-function:linear;animation-iteration-count:infinite}
+.star i,.shoot i:not(.tail){width:3px;height:3px;border-radius:50%;background:#fff;animation-name:twinkle!important}
+.shoot .tail{width:130px;height:2px;background:linear-gradient(90deg,transparent,#fff);rotate:-28deg;opacity:0;animation-name:shoot}
+.snow i,.rain i,.petal i{top:-10vh;animation-name:fall}.rain i{width:1px;height:28px;background:#cfe6ff99}
+.bubble i,.fly i{animation-name:rise}.bubble i{bottom:-10vh;border:2px solid #ffffff77;border-radius:50%}
+.fly i{width:6px;height:6px;border-radius:50%;background:#fff3a0;box-shadow:0 0 12px 4px #ffe66d99;animation-name:wander;animation-direction:alternate}
+.aurora i{width:60vw;height:45vh;border-radius:50%;filter:blur(70px);opacity:.5;animation-name:wander;animation-direction:alternate}
+@keyframes twinkle{50%{opacity:.15}}@keyframes shoot{0%{translate:0 0;opacity:0}3%{opacity:1}16%,100%{translate:-55vw 30vw;opacity:0}}
+@keyframes fall{to{translate:8vw 120vh;rotate:360deg}}@keyframes rise{to{translate:4vw -120vh}}@keyframes wander{to{translate:12vw -10vh}}
+@media(prefers-reduced-motion:reduce){#fx i{animation:none!important}}
+</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap"></head><body>
+<main>
+<header><h1>🔒 Lock In</h1><p id="stats"></p>
+<form id="auth" class="row" style="justify-content:center" hidden><input id="email" type="email" required placeholder="Email" aria-label="Email"><input id="pw" type="password" required minlength="8" placeholder="Password (8+)" aria-label="Password"><button class="go">Sign in</button><button type="button" id="up">Create account</button></form>
+<button id="out" hidden>Sign out</button><p id="note" aria-live="polite"></p></header>
+<section class="card"><div class="row" style="justify-content:space-between"><button id="prev" aria-label="Previous month">‹</button><b id="month"></b><button id="next" aria-label="Next month">›</button></div><div id="cal"></div></section>
+<section class="card"><h2 id="dayname"></h2><form id="add"><input id="task" placeholder="Add a task" aria-label="New task" maxlength="120"><button class="go">Add</button></form><ul id="list"></ul><button class="go" id="start" style="width:100%">Enter lock-in mode</button></section>
+<section class="card" style="grid-column:1/-1"><h2>Your garden</h2><div id="garden"></div></section>
+</main>
+<div id="lock" hidden>
+<div id="fx"></div><button class="round" id="gear" aria-label="Show or hide settings">⚙️</button><button class="round" id="back" aria-label="Previous background">‹</button><button class="round" id="fwd" aria-label="Next background">›</button><p id="bgname"></p>
+<div id="side"><b>Today</b><ul id="mini"></ul></div>
+<div id="ring"><div id="plant"></div></div><div id="time"></div>
+<p id="quote"></p><p id="tip"></p>
+<div class="row"><button class="go" id="play">Start</button><button id="exit">Exit</button></div>
+<details><summary>✨ Customize</summary>
+<div class="row" id="mins"></div>
+<form class="row" id="custom"><input id="own" type="number" min="1" max="180" required placeholder="Minutes" aria-label="Your own minutes"><button>Set time</button><button type="button" id="brk">5 min break</button></form>
+<div class="row"><label>Grow <select id="kind"><option value="0">Tree</option><option value="1">Flower</option><option value="2">City</option><option value="3">Space trip</option></select></label><label>Sound <select id="noise"><option value="">Off</option><option value="rain">Rain</option><option value="ocean">Ocean waves</option><option value="hum">Deep hum</option><option value="fire">Campfire</option><option value="chords">Soft chords</option></select></label></div>
+</details>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+// PASTE YOUR TWO SUPABASE VALUES BETWEEN THE QUOTES
+const SUPABASE_URL="https://akhcplxcxquqivewnoxf.supabase.co";
+const SUPABASE_KEY="sb_publishable_u-7Bi_ycTY0PqDweqqHbJQ_h7Dzybm1";
+const $=i=>document.getElementById(i),KEY="lockin";
+let data={tasks:{},log:{}};try{data=JSON.parse(localStorage.getItem(KEY))||data}catch(e){}
+let uid=null,ready=false,timer;
+const slot=()=>uid?KEY+":"+uid:KEY;
+const note=t=>$("note").textContent=t;
+function push(){const id=uid,copy=data;sb.from("profiles").upsert({id,data:copy}).then(r=>{if(uid===id)note(r.error?"Couldn’t save online. Check your connection.":"Saved ✓")})}
+const save=()=>{try{localStorage.setItem(slot(),JSON.stringify(data))}catch(e){}if(uid&&ready){clearTimeout(timer);timer=setTimeout(push,600)}};
+const key=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+let sel=key(new Date()),view=new Date();view.setDate(1);
+function el(t,text,fn){const e=document.createElement(t);e.textContent=text;if(fn)e.onclick=fn;return e}
+function fill(ul,k,edit){ul.replaceChildren(...(data.tasks[k]||[]).map((t,i)=>{const li=el("li","");li.className=t.d?"done":"";li.append(el("button",t.d?"✓":"○",()=>{t.d=!t.d;save();draw()}),el("span",t.t));if(edit)li.append(el("button","✕",()=>{data.tasks[k].splice(i,1);save();draw()}));return li}));if(!ul.children.length)ul.append(el("li","Nothing yet. Add one small task."))}
+function draw(){
+const y=view.getFullYear(),m=view.getMonth();$("month").textContent=view.toLocaleDateString("en-US",{month:"long",year:"numeric"});
+const cells=["S","M","T","W","T","F","S"].map(d=>el("b",d));
+for(let i=0;i<view.getDay();i++)cells.push(el("i",""));
+for(let n=1;n<=new Date(y,m+1,0).getDate();n++){const k=key(new Date(y,m,n)),b=el("button",n,()=>{sel=k;draw()});if(k===sel)b.classList.add("sel");if((data.tasks[k]||[]).some(t=>!t.d))b.classList.add("has");cells.push(b)}
+$("cal").replaceChildren(...cells);
+$("dayname").textContent=new Date(sel+"T12:00").toLocaleDateString("en-US",{weekday:"long",month:"short",day:"numeric"});
+$("garden").textContent=(data.garden||[]).slice(-60).join(" ")||"Finish a focus session to plant your first one.";fill($("list"),sel,true);fill($("mini"),key(new Date()));
+let d=new Date(),streak=0;if(!data.log[key(d)])d.setDate(d.getDate()-1);while(data.log[key(d)]){streak++;d.setDate(d.getDate()-1)}
+$("stats").textContent="🔥 "+streak+"-day streak · ⏱ "+(data.log[key(new Date())]||0)+" focus minutes today"}
+$("add").onsubmit=e=>{e.preventDefault();const t=$("task").value.trim();if(!t)return;(data.tasks[sel]=data.tasks[sel]||[]).push({t,d:false});$("task").value="";save();draw()};
+$("prev").onclick=()=>{view.setMonth(view.getMonth()-1);draw()};$("next").onclick=()=>{view.setMonth(view.getMonth()+1);draw()};
+const scenes=["linear-gradient(135deg,#2b1055,#d53369,#ffb56b)","linear-gradient(160deg,#021b2b,#0f6b73,#5fd0a5)","linear-gradient(200deg,#000010,#1b2a6b,#6a3093)","linear-gradient(120deg,#132a13,#31572c,#90a955)","linear-gradient(150deg,#3a1c14,#a44a3f,#e0a458)","linear-gradient(#111,#111)"];
+const quotes=["Start messy. Fix it later.","Ten focused minutes beats an hour of almost.","Future you is watching. Be nice to them.","You don’t need to feel ready to begin.","One page at a time still finishes the book.","Small sessions stack up."];
+const tips=["Active recall: close the notes and write what you remember.","Teach it out loud as if to a friend. Gaps show up fast.","Spaced practice: review today, in 2 days, then in a week.","Mix problem types instead of repeating just one.","Put your phone in another room.","On breaks, stand up, stretch and drink water."];
+let sc=0,len=25,left=1500,end=0,n=0,audio,brk=false;
+const grow=[["🌰","🌱","🌿","🪴","🌳"],["🟤","🌱","🌿","🌷","🌸"],["🚧","🏠","🏘️","🏙️","🌆"],["🌍","🚀","🛰️","🌕","🪐"]];
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const words=()=>{$("quote").textContent="“"+pick(quotes)+"”";$("tip").textContent="💡 "+pick(tips)};
+const C=(x,y,r,f,a,z)=>`<circle class="g" data-a="${a}" data-z="${z}" cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`;
+const R=(x,y,w,h,f,a,z)=>`<rect class="g" data-a="${a}" data-z="${z}" x="${x}" y="${y}" width="${w}" height="${h}" rx="5" fill="${f}"/>`;
+const soil='<ellipse cx="100" cy="172" rx="60" ry="9" fill="#8a5a44"/>';
+const art=[
+soil+R(93,95,14,78,"#b9805f",0,.5)+C(72,95,28,"#6fcf97",.25,.7)+C(128,95,28,"#57b884",.35,.8)+C(100,70,38,"#8be0ae",.45,.95)+C(80,75,6,"#ff9ebb",.85,1)+C(118,62,6,"#ff9ebb",.9,1),
+soil+R(97,80,6,93,"#6fcf97",0,.5)+C(80,140,14,"#57b884",.2,.5)+C(120,125,14,"#57b884",.3,.6)+[[100,50],[126,69],[116,100],[84,100],[74,69]].map((q,i)=>C(q[0],q[1],19,"#ff9ebb",.5+i*.08,.68+i*.08)).join("")+C(100,77,17,"#ffd66b",.45,.7),
+soil+R(45,105,30,68,"#c9b6ff",0,.4)+R(80,60,36,113,"#ff9ebb",.2,.75)+R(122,90,32,83,"#8fd3ff",.45,.95)+C(160,40,16,"#ffe9a8",.8,1),
+C(35,165,30,"#6fbfff",0,0)+C(165,40,22,"#ffd6a5",0,0)+C(60,50,3,"#fff",.1,.3)+C(150,130,3,"#fff",.4,.6)+C(100,30,3,"#fff",.6,.8)+'<g id="ship" style="transition:transform .3s linear"><text font-size="34" x="-17" y="12">🚀</text></g>'];
+let drawn="";
+function show(){$("time").textContent=String(Math.floor(left/60)).padStart(2,"0")+":"+String(left%60).padStart(2,"0");
+const p=Math.min(1,Math.max(0,1-(end?(end-Date.now())/1000:left)/(len*60))),k=brk?"b":$("kind").value;
+if(k!==drawn){drawn=k;$("plant").innerHTML='<svg viewBox="0 0 200 200" aria-hidden="true">'+(brk?'<text x="100" y="125" font-size="70" text-anchor="middle">☕</text>':art[k])+'</svg>'}
+$("plant").querySelectorAll(".g").forEach(e=>{const a=+e.dataset.a,z=+e.dataset.z,v=z>a?Math.min(1,Math.max(0,(p-a)/(z-a))):1;e.style.transform="scale("+v+")"});
+const sh=$("ship");if(sh)sh.style.transform=`translate(${55+95*p}px,${145-90*p}px)`;
+$("ring").style.setProperty("--p",p);$("play").textContent=end?"Pause":"Start"}
+function setLen(v,b){brk=!!b;len=v;left=v*60;end=0;show()}
+$("custom").onsubmit=e=>{e.preventDefault();setLen(Math.min(180,Math.max(1,Math.round(+$("own").value))))};
+$("brk").onclick=()=>setLen(5,true);$("kind").onchange=show;
+[15,25,50].forEach(v=>$("mins").append(el("button",v+" min",()=>setLen(v))));
+$("play").onclick=()=>{if(end){left=Math.max(0,Math.ceil((end-Date.now())/1000));end=0}else{if(!left)left=len*60;end=Date.now()+left*1000}show()};
+setInterval(()=>{if(!end)return;left=Math.max(0,Math.ceil((end-Date.now())/1000));if(!left){end=0;show();if(brk){$("quote").textContent="Break’s over. Ready for another round?";return}const k=key(new Date());data.log[k]=(data.log[k]||0)+len;(data.garden=data.garden||[]).push(grow[$("kind").value][4]);save();draw();$("quote").textContent="Session done! It’s in your garden. Take a break. 🎉";return}if(++n%240===0)words();show()},250);
+const looks=[["Sunset","",0],["Shooting stars","shoot",2],["Starry night","star",2],["Ocean bubbles","bubble",1],["Fireflies","fly",3],["Cherry petals","petal",0],["Snowfall","snow",2],["Rainy window","rain",1],["Aurora","aurora",2],["Cozy campfire","fly",4],["Plain dark","",5]];
+function setScene(i){sc=(i+looks.length)%looks.length;const[name,fx,g]=looks[sc];$("lock").style.setProperty("--s",scenes[g]);$("bgname").textContent=name;$("fx").className=fx;
+const count={shoot:60,star:90,bubble:25,fly:28,petal:24,snow:60,rain:90,aurora:4}[fx]||0,r=(a,b)=>a+Math.random()*(b-a);
+$("fx").replaceChildren(...Array.from({length:count},(_,k)=>{const e=document.createElement("i");e.style.left=r(0,100)+"%";if(!["snow","rain","petal","bubble"].includes(fx))e.style.top=r(0,100)+"%";
+const t={rain:r(.6,1.2),snow:r(8,18),petal:r(9,17),bubble:r(10,22),star:r(2,6),shoot:r(2,6),fly:r(4,10),aurora:r(10,18)}[fx];e.style.animationDuration=t+"s";e.style.animationDelay=-r(0,t)+"s";
+if(fx==="petal"){e.textContent="🌸";e.style.fontSize=r(12,24)+"px"}if(fx==="snow"){e.textContent="•";e.style.fontSize=r(10,28)+"px"}
+if(fx==="bubble")e.style.width=e.style.height=r(8,40)+"px";if(fx==="aurora")e.style.background=["#4dffb8","#7b6cff","#35c6ff","#ff7ad9"][k];
+if(fx==="shoot"&&k<5){e.className="tail";e.style.left=r(45,100)+"%";e.style.top=r(0,45)+"%";e.style.animationDuration="7s";e.style.animationDelay=k*1.4+"s"}return e}));
+try{localStorage.setItem("lockin-bg",sc)}catch(e){}}
+$("back").onclick=()=>setScene(sc-1);$("fwd").onclick=()=>setScene(sc+1);
+$("gear").onclick=()=>{const d=document.querySelector("#lock details");d.open=!d.open};
+function stopNoise(){if(audio){audio.close();audio=null}}
+function play(type){stopNoise();if(!type)return;audio=new(window.AudioContext||window.webkitAudioContext)();const c=audio,out=c.createGain();out.connect(c.destination);
+if(type==="chords"){out.gain.value=.05;[220,277.2,329.6,415.3].forEach((f,i)=>{const o=c.createOscillator(),g=c.createGain(),l=c.createOscillator(),d=c.createGain();o.frequency.value=f;g.gain.value=.6;l.frequency.value=.05+i*.03;d.gain.value=.4;l.connect(d);d.connect(g.gain);o.connect(g);g.connect(out);o.start();l.start()});return}
+const buf=c.createBuffer(1,c.sampleRate*4,c.sampleRate),x=buf.getChannelData(0);let last=0;for(let i=0;i<x.length;i++){const w=Math.random()*2-1;last=(last+.02*w)/1.02;x[i]=type==="rain"?w*.15:type==="fire"?last*2+(Math.random()<.0004?w*.7:0):last*3}
+const src=c.createBufferSource();src.buffer=buf;src.loop=true;const f=c.createBiquadFilter();f.type="lowpass";f.frequency.value={rain:5000,ocean:900,hum:250,fire:3000}[type];src.connect(f);f.connect(out);out.gain.value=.6;
+if(type==="ocean"){const l=c.createOscillator(),d=c.createGain();l.frequency.value=.12;d.gain.value=.45;l.connect(d);d.connect(out.gain);l.start()}src.start()}
+$("noise").onchange=e=>play(e.target.value);
+$("start").onclick=()=>{$("lock").hidden=false;document.querySelector("#lock details").open=innerWidth>=900;words();draw();show();try{const r=$("lock").requestFullscreen&&$("lock").requestFullscreen();if(r)r.catch(()=>{})}catch(e){}};
+$("exit").onclick=()=>{$("lock").hidden=true;if(end)left=Math.max(0,Math.ceil((end-Date.now())/1000));end=0;stopNoise();$("noise").value="";show();if(document.fullscreenElement)document.exitFullscreen()};
+let start=0;try{start=+localStorage.getItem("lockin-bg")||0}catch(e){}setScene(start);draw();show();
+const sb=SUPABASE_URL&&SUPABASE_KEY&&window.supabase?window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY):null;
+const blank=()=>({tasks:{},log:{}});
+const local=()=>{try{return JSON.parse(localStorage.getItem(KEY))||blank()}catch(e){return blank()}};
+async function switchUser(user){
+ const id=user?user.id:null;if(id===uid)return;clearTimeout(timer);
+ if(uid){try{localStorage.removeItem(slot())}catch(e){}}
+ uid=id;ready=false;$("auth").hidden=!!id;$("out").hidden=!id;
+ if(!id){data=local();note("");draw();return}
+ data=blank();draw();note("Loading your profile…");
+ const r=await sb.from("profiles").select("data").eq("id",id).maybeSingle();
+ if(uid!==id)return;
+ if(r.error){note("Couldn’t load your profile. Refresh to try again. Changes won’t save online.");return}
+ ready=true;
+ if(r.data){data=Object.assign(blank(),r.data.data)}else{data=local();save();try{localStorage.removeItem(KEY)}catch(e){}}
+ note("Signed in as "+user.email);draw()}
+if(sb){$("auth").hidden=false;
+ sb.auth.onAuthStateChange((ev,session)=>setTimeout(()=>switchUser(session&&session.user),0));
+ const go=async create=>{if(!$("auth").reportValidity())return;note("One moment…");const c={email:$("email").value,password:$("pw").value};
+  const r=create?await sb.auth.signUp(c):await sb.auth.signInWithPassword(c);$("pw").value="";
+  note(r.error?r.error.message:create&&!r.data.session?"Check your email to confirm your account.":"")};
+ $("auth").onsubmit=e=>{e.preventDefault();go(false)};$("up").onclick=()=>go(true);
+ $("out").onclick=()=>sb.auth.signOut();}
+</script></body></html>
