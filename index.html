@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
- <meta name="google-site-verification" content="Woc7zUsxtoMbOtluARvbPsnJbGGySrV1NldI5prxa_8" />
+<meta name="google-site-verification" content="Woc7zUsxtoMbOtluARvbPsnJbGGySrV1NldI5prxa_8" />
 <title>Lock In: Free Study Timer and Planner</title>
 <meta name="description" content="Lock In is a free study timer and planner with to-do lists, a calendar, focus backgrounds, calming sounds and a garden that grows as you study.">
 <meta name="claude:search" content="Lock In is a study planner with a calendar, daily to-do lists and a full-screen focus timer with calm scenes, study tips and a plant that grows as you work.">
@@ -21,7 +21,7 @@ form{display:flex;gap:8px}
 #lock[hidden]{display:none}
 #side{margin:12px 0 0 auto;width:min(100%,260px);text-align:left;background:#0007;border-radius:16px;padding:10px 14px;max-height:30vh;overflow:auto}
 #time{font-size:clamp(4rem,18vw,9rem);font-weight:800;font-variant-numeric:tabular-nums;text-shadow:0 4px 20px #0008}
-#plant{font-size:4rem;line-height:1.3;transition:font-size 1s}select{font:inherit;color:#fff;background:#222;border-radius:12px;padding:8px}#own{width:90px}#garden{font-size:1.8rem;overflow-wrap:anywhere}#lock p{background:#0006;border-radius:12px;padding:8px 14px;max-width:520px;margin:10px auto}
+#plant{font-size:4rem;line-height:1.3;transition:font-size 1s}select{font:inherit;color:#fff;background:#222;border-radius:12px;padding:8px}#garden{font-size:1.8rem;overflow-wrap:anywhere}#lock p{background:#0006;border-radius:12px;padding:8px 14px;max-width:520px;margin:10px auto}
 #lock .row{justify-content:center;margin:10px 0}#lock button{background:#0008}#lock .go{background:#fff;color:#111}
 @media(prefers-reduced-motion:reduce){#lock{animation:none}}
 body,button,input,select{font-family:Fredoka,ui-rounded,system-ui,sans-serif}
@@ -38,18 +38,28 @@ button:hover{transform:translateY(-2px);box-shadow:0 6px 0 #8b6cc055}button:acti
 #lock button,#lock input,#lock select,#side,#lock p,summary{background:#ffffff22;border:1px solid #ffffff55;backdrop-filter:blur(12px);color:#fff}
 #lock select option{color:#222}#lock .go{background:#fff;color:#4b2a63}
 #ring{width:230px;height:230px;margin:10px auto;border-radius:50%;padding:10px;background:conic-gradient(#fff calc(var(--p,0)*1turn),#ffffff33 0)}
-#plant{height:100%;border-radius:50%;background:#1c103a}#custom #own{flex:0 0 120px}#plant svg{width:100%;height:100%}
+#plant{height:100%;border-radius:50%;background:#1c103a}#plant svg{width:100%;height:100%}
 #plant .g{transform-box:fill-box;transform-origin:50% 100%;transition:transform .3s linear}
-#time{font-size:clamp(3.5rem,14vw,7rem)}
+#time{font-size:clamp(3.2rem,13vw,6.8rem)}
 summary{display:inline-block;padding:8px 18px;border-radius:999px;cursor:pointer;margin:8px}
+.hms-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;width:100%}
+.hms-field{display:flex;flex-direction:column;align-items:center;font-size:.75rem;gap:2px}
+.hms-field input{width:100%;text-align:center;padding:6px 4px;border-radius:14px}
+#done{position:fixed;inset:0;z-index:10;background:#0b0718bb;backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;padding:16px}
+#done[hidden]{display:none}
+#done .modal{background:#221846f0;border:1px solid #ffffff55;border-radius:28px;padding:26px 22px;max-width:380px;width:100%;text-align:center;box-shadow:0 20px 50px #0008;animation:fade .3s}
+#done .modal h2{margin:0 0 8px;font-size:1.7rem}
+#done .modal p{background:none;border:0;padding:0;margin:0 0 18px;opacity:.9}
+#done .actions{display:flex;flex-direction:column;gap:10px}
+#done .actions button{width:100%;padding:12px 16px;font-size:1rem}
 @media(prefers-reduced-motion:reduce){#lock{animation:none}button,#plant .g{transition:none}}
 @media(min-width:900px){#lock{padding-left:290px;padding-right:290px}
 #lock details{position:fixed;left:16px;top:16px;width:258px;max-height:calc(100% - 32px);overflow:auto;padding:8px;border-radius:26px;background:#0003;border:1px solid #ffffff33}
-#lock details .row{margin:8px 0}#lock details label,#lock details select{width:100%}#custom #own{flex:1 1 100%}#mins{flex-wrap:nowrap;gap:5px}#mins button{padding:8px 9px;white-space:nowrap}
+#lock details .row{margin:8px 0}#lock details label,#lock details select{width:100%}#mins{flex-wrap:nowrap;gap:5px}#mins button{padding:8px 9px;white-space:nowrap}
 #side{position:fixed;right:16px;top:16px;margin:0;max-height:70vh}
-#ring{width:min(230px,28vh);height:min(230px,28vh);margin-top:4vh}#time{font-size:clamp(3.5rem,13vh,7rem)}}
+#ring{width:min(230px,28vh);height:min(230px,28vh);margin-top:4vh}#time{font-size:clamp(3.2rem,12vh,6.5rem)}}
 #lock summary{display:none}#lock details:not([open]){display:none}
-#lock details{position:fixed;left:16px;top:70px;width:258px;max-height:calc(100% - 150px);overflow:auto;padding:8px;border-radius:26px;background:#140c28e6;border:1px solid #ffffff33;z-index:2;text-align:center}
+#lock details{position:fixed;left:16px;top:70px;width:258px;max-height:calc(100% - 150px);overflow:auto;padding:10px;border-radius:26px;background:#140c28e6;border:1px solid #ffffff33;z-index:2;text-align:center}
 #lock .round{position:fixed;width:46px;height:46px;padding:0;border-radius:50%;font-size:1.4rem;z-index:3}
 #gear{left:16px;top:16px}#back{left:16px;bottom:16px}#fwd{right:16px;bottom:16px}
 #lock #bgname{position:fixed;left:0;right:0;bottom:4px;margin:0 auto;background:none;border:0;font-size:.8rem;opacity:.8;pointer-events:none}
@@ -67,8 +77,14 @@ summary{display:inline-block;padding:8px 18px;border-radius:999px;cursor:pointer
 </style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap"></head><body>
 <main>
 <header><h1>🔒 Lock In</h1><p>Your free study timer and planner.</p><p id="stats"></p>
-<form id="auth" class="row" style="justify-content:center" hidden><input id="email" type="email" required placeholder="Email" aria-label="Email"><input id="pw" type="password" required minlength="8" placeholder="Password (8+)" aria-label="Password"><button class="go">Sign in</button><button type="button" id="up">Create account</button></form>
-<button id="out" hidden>Sign out</button><p id="note" aria-live="polite"></p></header>
+<form id="auth" class="row" style="justify-content:center" hidden>
+  <input id="email" type="email" required placeholder="Email" aria-label="Email">
+  <input id="pw" type="password" required minlength="8" placeholder="Password (8+)" aria-label="Password">
+  <button class="go" id="signin">Sign in</button>
+  <button type="button" id="up">Create account</button>
+  <button type="button" id="out" hidden>Sign out</button>
+</form>
+<p id="note" aria-live="polite"></p></header>
 <section class="card"><div class="row" style="justify-content:space-between"><button id="prev" aria-label="Previous month">‹</button><b id="month"></b><button id="next" aria-label="Next month">›</button></div><div id="cal"></div></section>
 <section class="card"><h2 id="dayname"></h2><form id="add"><input id="task" placeholder="Add a task" aria-label="New task" maxlength="120"><button class="go">Add</button></form><ul id="list"></ul><button class="go" id="start" style="width:100%">Enter lock-in mode</button></section>
 <section class="card" style="grid-column:1/-1"><h2>Your garden</h2><div id="garden"></div></section>
@@ -81,9 +97,30 @@ summary{display:inline-block;padding:8px 18px;border-radius:999px;cursor:pointer
 <div class="row"><button class="go" id="play">Start</button><button id="exit">Exit</button></div>
 <details><summary>✨ Customize</summary>
 <div class="row" id="mins"></div>
-<form class="row" id="custom"><input id="own" type="number" min="1" max="180" required placeholder="Minutes" aria-label="Your own minutes"><button>Set time</button><button type="button" id="brk">5 min break</button></form>
-<div class="row"><label>Grow <select id="kind"><option value="0">Tree</option><option value="1">Flower</option><option value="2">City</option><option value="3">Space trip</option></select></label><label>Sound <select id="noise"><option value="">Off</option><option value="rain">Rain</option><option value="ocean">Ocean waves</option><option value="hum">Deep hum</option><option value="fire">Campfire</option><option value="chords">Soft chords</option></select></label></div>
+<form class="row" id="custom" style="flex-direction:column;gap:8px">
+  <div class="hms-grid">
+    <label class="hms-field">Hr<input id="ownH" type="number" min="0" max="23" value="0" aria-label="Hours"></label>
+    <label class="hms-field">Min<input id="ownM" type="number" min="0" max="59" value="25" aria-label="Minutes"></label>
+    <label class="hms-field">Sec<input id="ownS" type="number" min="0" max="59" value="0" aria-label="Seconds"></label>
+  </div>
+  <div class="row" style="width:100%;margin:0">
+    <button style="flex:1">Set time</button>
+    <button type="button" id="brk" style="flex:1">5m break</button>
+  </div>
+</form>
+<div class="row"><label>Grow <select id="kind"><option value="0">Tree</option><option value="1">Flower</option><option value="2">City</option><option value="3">Space trip</option></select></label><label>Sound <select id="noise"><option value="">Off</option><option value="rain">Soft rain</option><option value="ocean">Ocean waves</option><option value="hum">Warm hum</option><option value="fire">Cozy campfire</option><option value="chords">Ambient chords</option></select></label></div>
 </details>
+<div id="done" hidden>
+  <div class="modal">
+    <h2 id="doneTitle">Session complete! 🎉</h2>
+    <p id="doneMsg">It’s saved in your garden. What would you like to do next?</p>
+    <div class="actions">
+      <button class="go" id="repBtn">↻ Repeat session</button>
+      <button id="cofBtn">☕ Take a coffee break (5 min)</button>
+      <button id="exitBtn">Exit lock-in mode</button>
+    </div>
+  </div>
+</div>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
@@ -116,7 +153,7 @@ $("prev").onclick=()=>{view.setMonth(view.getMonth()-1);draw()};$("next").onclic
 const scenes=["linear-gradient(135deg,#2b1055,#d53369,#ffb56b)","linear-gradient(160deg,#021b2b,#0f6b73,#5fd0a5)","linear-gradient(200deg,#000010,#1b2a6b,#6a3093)","linear-gradient(120deg,#132a13,#31572c,#90a955)","linear-gradient(150deg,#3a1c14,#a44a3f,#e0a458)","linear-gradient(#111,#111)"];
 const quotes=["Start messy. Fix it later.","Ten focused minutes beats an hour of almost.","Future you is watching. Be nice to them.","You don’t need to feel ready to begin.","One page at a time still finishes the book.","Small sessions stack up."];
 const tips=["Active recall: close the notes and write what you remember.","Teach it out loud as if to a friend. Gaps show up fast.","Spaced practice: review today, in 2 days, then in a week.","Mix problem types instead of repeating just one.","Put your phone in another room.","On breaks, stand up, stretch and drink water."];
-let sc=0,len=25,left=1500,end=0,n=0,audio,brk=false;
+let sc=0,lenSec=1500,left=1500,end=0,n=0,audio,brk=false,lastFocusSec=1500;
 const grow=[["🌰","🌱","🌿","🪴","🌳"],["🟤","🌱","🌿","🌷","🌸"],["🚧","🏠","🏘️","🏙️","🌆"],["🌍","🚀","🛰️","🌕","🪐"]];
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 const words=()=>{$("quote").textContent="“"+pick(quotes)+"”";$("tip").textContent="💡 "+pick(tips)};
@@ -129,18 +166,64 @@ soil+R(97,80,6,93,"#6fcf97",0,.5)+C(80,140,14,"#57b884",.2,.5)+C(120,125,14,"#57
 soil+R(45,105,30,68,"#c9b6ff",0,.4)+R(80,60,36,113,"#ff9ebb",.2,.75)+R(122,90,32,83,"#8fd3ff",.45,.95)+C(160,40,16,"#ffe9a8",.8,1),
 C(35,165,30,"#6fbfff",0,0)+C(165,40,22,"#ffd6a5",0,0)+C(60,50,3,"#fff",.1,.3)+C(150,130,3,"#fff",.4,.6)+C(100,30,3,"#fff",.6,.8)+'<g id="ship" style="transition:transform .3s linear"><text font-size="34" x="-17" y="12">🚀</text></g>'];
 let drawn="";
-function show(){$("time").textContent=String(Math.floor(left/60)).padStart(2,"0")+":"+String(left%60).padStart(2,"0");
-const p=Math.min(1,Math.max(0,1-(end?(end-Date.now())/1000:left)/(len*60))),k=brk?"b":$("kind").value;
+function fmt(sec){const h=Math.floor(sec/3600),m=Math.floor((sec%3600)/60),s=sec%60;return h>0?h+":"+String(m).padStart(2,"0")+":"+String(s).padStart(2,"0"):String(m).padStart(2,"0")+":"+String(s).padStart(2,"0")}
+function show(){$("time").textContent=fmt(left);
+const p=Math.min(1,Math.max(0,1-(end?(end-Date.now())/1000:left)/Math.max(1,lenSec))),k=brk?"b":$("kind").value;
 if(k!==drawn){drawn=k;$("plant").innerHTML='<svg viewBox="0 0 200 200" aria-hidden="true">'+(brk?'<text x="100" y="125" font-size="70" text-anchor="middle">☕</text>':art[k])+'</svg>'}
 $("plant").querySelectorAll(".g").forEach(e=>{const a=+e.dataset.a,z=+e.dataset.z,v=z>a?Math.min(1,Math.max(0,(p-a)/(z-a))):1;e.style.transform="scale("+v+")"});
 const sh=$("ship");if(sh)sh.style.transform=`translate(${55+95*p}px,${145-90*p}px)`;
 $("ring").style.setProperty("--p",p);$("play").textContent=end?"Pause":"Start"}
-function setLen(v,b){brk=!!b;len=v;left=v*60;end=0;show()}
-$("custom").onsubmit=e=>{e.preventDefault();setLen(Math.min(180,Math.max(1,Math.round(+$("own").value))))};
-$("brk").onclick=()=>setLen(5,true);$("kind").onchange=show;
-[15,25,50].forEach(v=>$("mins").append(el("button",v+" min",()=>setLen(v))));
-$("play").onclick=()=>{if(end){left=Math.max(0,Math.ceil((end-Date.now())/1000));end=0}else{if(!left)left=len*60;end=Date.now()+left*1000}show()};
-setInterval(()=>{if(!end)return;left=Math.max(0,Math.ceil((end-Date.now())/1000));if(!left){end=0;show();if(brk){$("quote").textContent="Break’s over. Ready for another round?";return}const k=key(new Date());data.log[k]=(data.log[k]||0)+len;(data.garden=data.garden||[]).push(grow[$("kind").value][4]);save();draw();$("quote").textContent="Session done! It’s in your garden. Take a break. 🎉";return}if(++n%240===0)words();show()},250);
+function syncInputs(sec){$("ownH").value=Math.floor(sec/3600);$("ownM").value=Math.floor((sec%3600)/60);$("ownS").value=sec%60}
+function setLenSec(sec,b){brk=!!b;sec=Math.max(1,Math.min(86399,Math.round(sec)));if(!brk)lastFocusSec=sec;lenSec=sec;left=sec;end=0;$("done").hidden=true;syncInputs(sec);show()}
+$("custom").onsubmit=e=>{e.preventDefault();const h=Math.max(0,Math.min(23,+$("ownH").value||0)),m=Math.max(0,Math.min(59,+$("ownM").value||0)),s=Math.max(0,Math.min(59,+$("ownS").value||0)),tot=h*3600+m*60+s;if(tot>0)setLenSec(tot,false)};
+$("brk").onclick=()=>setLenSec(300,true);$("kind").onchange=show;
+[15,25,50].forEach(v=>$("mins").append(el("button",v+" min",()=>setLenSec(v*60,false))));
+$("play").onclick=()=>{if(end){left=Math.max(0,Math.ceil((end-Date.now())/1000));end=0}else{if(!left)left=lenSec;end=Date.now()+left*1000;$("done").hidden=true}show()};
+function playAlarm(){
+  try{
+    const c=new(window.AudioContext||window.webkitAudioContext)();
+    const notes=[523.25,659.25,783.99,987.77];
+    notes.forEach((freq,i)=>{
+      const o=c.createOscillator(),g=c.createGain();
+      o.type="sine";o.frequency.value=freq;
+      const t=c.currentTime+i*0.35;
+      g.gain.setValueAtTime(0.0001,t);
+      g.gain.exponentialRampToValueAtTime(0.14,t+0.08);
+      g.gain.exponentialRampToValueAtTime(0.0001,t+1.8);
+      o.connect(g);g.connect(c.destination);
+      o.start(t);o.stop(t+1.9);
+    });
+    setTimeout(()=>c.close(),3600);
+  }catch(e){}
+}
+function exitLock(){$("lock").hidden=true;$("done").hidden=true;if(end)left=Math.max(0,Math.ceil((end-Date.now())/1000));end=0;stopNoise();$("noise").value="";show();if(document.fullscreenElement)document.exitFullscreen()}
+$("repBtn").onclick=()=>{setLenSec(brk?300:lastFocusSec,brk);end=Date.now()+left*1000;show()};
+$("cofBtn").onclick=()=>{setLenSec(300,true);end=Date.now()+left*1000;show()};
+$("exitBtn").onclick=exitLock;
+setInterval(()=>{
+  if(!end)return;
+  left=Math.max(0,Math.ceil((end-Date.now())/1000));
+  if(!left){
+    end=0;show();playAlarm();
+    if(brk){
+      $("doneTitle").textContent="Break’s over! ☕";
+      $("doneMsg").textContent="Ready to jump back into another focus session?";
+      $("repBtn").textContent="↻ Start focus ("+fmt(lastFocusSec)+")";
+      $("repBtn").onclick=()=>{setLenSec(lastFocusSec,false);end=Date.now()+left*1000;show()};
+      $("done").hidden=false;return;
+    }
+    const mins=Math.max(1,Math.round(lenSec/60)),k=key(new Date());
+    data.log[k]=(data.log[k]||0)+mins;
+    (data.garden=data.garden||[]).push(grow[$("kind").value][4]);
+    save();draw();
+    $("doneTitle").textContent="Session complete! 🎉";
+    $("doneMsg").textContent="Added to your garden (+"+mins+" min). What next?";
+    $("repBtn").textContent="↻ Repeat session";
+    $("repBtn").onclick=()=>{setLenSec(lastFocusSec,false);end=Date.now()+left*1000;show()};
+    $("done").hidden=false;return;
+  }
+  if(++n%240===0)words();show();
+},250);
 const looks=[["Sunset","",0],["Shooting stars","shoot",2],["Starry night","star",2],["Ocean bubbles","bubble",1],["Fireflies","fly",3],["Cherry petals","petal",0],["Snowfall","snow",2],["Rainy window","rain",1],["Aurora","aurora",2],["Cozy campfire","fly",4],["Plain dark","",5]];
 function setScene(i){sc=(i+looks.length)%looks.length;const[name,fx,g]=looks[sc];$("lock").style.setProperty("--s",scenes[g]);$("bgname").textContent=name;$("fx").className=fx;
 const count={shoot:60,star:90,bubble:25,fly:28,petal:24,snow:60,rain:90,aurora:4}[fx]||0,r=(a,b)=>a+Math.random()*(b-a);
@@ -153,22 +236,59 @@ try{localStorage.setItem("lockin-bg",sc)}catch(e){}}
 $("back").onclick=()=>setScene(sc-1);$("fwd").onclick=()=>setScene(sc+1);
 $("gear").onclick=()=>{const d=document.querySelector("#lock details");d.open=!d.open};
 function stopNoise(){if(audio){audio.close();audio=null}}
-function play(type){stopNoise();if(!type)return;audio=new(window.AudioContext||window.webkitAudioContext)();const c=audio,out=c.createGain();out.connect(c.destination);
-if(type==="chords"){out.gain.value=.05;[220,277.2,329.6,415.3].forEach((f,i)=>{const o=c.createOscillator(),g=c.createGain(),l=c.createOscillator(),d=c.createGain();o.frequency.value=f;g.gain.value=.6;l.frequency.value=.05+i*.03;d.gain.value=.4;l.connect(d);d.connect(g.gain);o.connect(g);g.connect(out);o.start();l.start()});return}
-const buf=c.createBuffer(1,c.sampleRate*4,c.sampleRate),x=buf.getChannelData(0);let last=0;for(let i=0;i<x.length;i++){const w=Math.random()*2-1;last=(last+.02*w)/1.02;x[i]=type==="rain"?w*.15:type==="fire"?last*2+(Math.random()<.0004?w*.7:0):last*3}
-const src=c.createBufferSource();src.buffer=buf;src.loop=true;const f=c.createBiquadFilter();f.type="lowpass";f.frequency.value={rain:5000,ocean:900,hum:250,fire:3000}[type];src.connect(f);f.connect(out);out.gain.value=.6;
-if(type==="ocean"){const l=c.createOscillator(),d=c.createGain();l.frequency.value=.12;d.gain.value=.45;l.connect(d);d.connect(out.gain);l.start()}src.start()}
+function play(type){
+  stopNoise();if(!type)return;
+  audio=new(window.AudioContext||window.webkitAudioContext)();
+  const c=audio,out=c.createGain();out.gain.value=0;out.connect(c.destination);
+  if(type==="chords"){
+    out.gain.setTargetAtTime(0.04,c.currentTime,0.6);
+    [220,261.63,329.63,392,493.88].forEach((f,i)=>{
+      const o=c.createOscillator(),g=c.createGain(),l=c.createOscillator(),d=c.createGain(),fl=c.createBiquadFilter();
+      o.type="sine";o.frequency.value=f;
+      fl.type="lowpass";fl.frequency.value=800;
+      g.gain.value=0.35;l.frequency.value=0.04+i*0.02;d.gain.value=0.18;
+      l.connect(d);d.connect(g.gain);o.connect(fl);fl.connect(g);g.connect(out);
+      o.start();l.start();
+    });
+    return;
+  }
+  const buf=c.createBuffer(1,c.sampleRate*5,c.sampleRate),x=buf.getChannelData(0);
+  let last=0,b0=0,b1=0,b2=0;
+  for(let i=0;i<x.length;i++){
+    const w=Math.random()*2-1;
+    b0=0.997*b0+w*0.029;b1=0.985*b1+w*0.032;b2=0.95*b2+w*0.048;
+    const pink=(b0+b1+b2+w*0.01)*0.6;
+    last=(last+0.015*w)/1.015;
+    x[i]=type==="rain"?pink*0.45:type==="fire"?last*1.8+(Math.random()<0.00025?(Math.random()-0.5)*0.45:0):last*2.4;
+  }
+  const src=c.createBufferSource();src.buffer=buf;src.loop=true;
+  const f=c.createBiquadFilter();f.type="lowpass";
+  f.frequency.value={rain:1800,ocean:520,hum:160,fire:1100}[type];
+  src.connect(f);f.connect(out);
+  const target={rain:0.35,ocean:0.38,hum:0.28,fire:0.42}[type];
+  out.gain.setTargetAtTime(target,c.currentTime,0.6);
+  if(type==="ocean"){
+    const l=c.createOscillator(),d=c.createGain();
+    l.frequency.value=0.08;d.gain.value=0.22;
+    l.connect(d);d.connect(out.gain);l.start();
+  }
+  src.start();
+}
 $("noise").onchange=e=>play(e.target.value);
-$("start").onclick=()=>{$("lock").hidden=false;document.querySelector("#lock details").open=innerWidth>=900;words();draw();show();try{const r=$("lock").requestFullscreen&&$("lock").requestFullscreen();if(r)r.catch(()=>{})}catch(e){}};
-$("exit").onclick=()=>{$("lock").hidden=true;if(end)left=Math.max(0,Math.ceil((end-Date.now())/1000));end=0;stopNoise();$("noise").value="";show();if(document.fullscreenElement)document.exitFullscreen()};
-let start=0;try{start=+localStorage.getItem("lockin-bg")||0}catch(e){}setScene(start);draw();show();
+$("start").onclick=()=>{$("lock").hidden=false;$("done").hidden=true;document.querySelector("#lock details").open=innerWidth>=900;words();draw();show();try{const r=$("lock").requestFullscreen&&$("lock").requestFullscreen();if(r)r.catch(()=>{})}catch(e){}};
+$("exit").onclick=exitLock;
+let start=0;try{start=+localStorage.getItem("lockin-bg")||0}catch(e){}setScene(start);syncInputs(left);draw();show();
 const sb=SUPABASE_URL&&SUPABASE_KEY&&window.supabase?window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY):null;
 const blank=()=>({tasks:{},log:{}});
 const local=()=>{try{return JSON.parse(localStorage.getItem(KEY))||blank()}catch(e){return blank()}};
+function setAuthUI(signedIn){
+  $("email").hidden=signedIn;$("pw").hidden=signedIn;$("signin").hidden=signedIn;$("up").hidden=signedIn;$("out").hidden=!signedIn;
+  if(signedIn){$("email").removeAttribute("required");$("pw").removeAttribute("required")}else{$("email").setAttribute("required","");$("pw").setAttribute("required","")}
+}
 async function switchUser(user){
  const id=user?user.id:null;if(id===uid)return;clearTimeout(timer);
  if(uid){try{localStorage.removeItem(slot())}catch(e){}}
- uid=id;ready=false;$("auth").hidden=!!id;$("out").hidden=!id;
+ uid=id;ready=false;setAuthUI(!!id);
  if(!id){data=local();note("");draw();return}
  data=blank();draw();note("Loading your profile…");
  const r=await sb.from("profiles").select("data").eq("id",id).maybeSingle();
@@ -177,11 +297,11 @@ async function switchUser(user){
  ready=true;
  if(r.data){data=Object.assign(blank(),r.data.data)}else{data=local();save();try{localStorage.removeItem(KEY)}catch(e){}}
  note("Signed in as "+user.email);draw()}
-if(sb){$("auth").hidden=false;
+if(sb){$("auth").hidden=false;setAuthUI(false);
  sb.auth.onAuthStateChange((ev,session)=>setTimeout(()=>switchUser(session&&session.user),0));
  const go=async create=>{if(!$("auth").reportValidity())return;note("One moment…");const c={email:$("email").value,password:$("pw").value};
   const r=create?await sb.auth.signUp(c):await sb.auth.signInWithPassword(c);$("pw").value="";
   note(r.error?r.error.message:create&&!r.data.session?"Check your email to confirm your account.":"")};
- $("auth").onsubmit=e=>{e.preventDefault();go(false)};$("up").onclick=()=>go(true);
+ $("auth").onsubmit=e=>{e.preventDefault();if(!uid)go(false)};$("up").onclick=()=>go(true);
  $("out").onclick=()=>sb.auth.signOut();}
 </script></body></html>
