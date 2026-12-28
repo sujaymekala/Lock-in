@@ -7,6 +7,7 @@
 :root{color-scheme:light;--bg:#f8f5fb;--card:#ffffffeb;--ink:#231938;--acc:#9c2c68;--on:#fff;--line:#8f7ab844;--shadow:0 14px 36px #3a236818}
 @media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0d0a1a;--card:#1a1430e8;--ink:#f3efff;--acc:#ff8ab8;--on:#1b0d2a;--line:#ffffff22;--shadow:0 18px 44px #00000066}}
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 body{margin:0;color:var(--ink);font:15.5px/1.5 "Inter",system-ui,-apple-system,sans-serif;background:radial-gradient(at 10% 0,#9f8cff33,transparent 55%),radial-gradient(at 100% 30%,#4fd1c522,transparent 50%),var(--bg);min-height:100vh;-webkit-font-smoothing:antialiased}
 main{max-width:940px;margin:auto;padding:28px 18px 44px;display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,350px),1fr))}
 header{grid-column:1/-1;text-align:center}
@@ -34,7 +35,6 @@ form{display:flex;gap:8px}
 .trophy{width:68px;height:46px;border-radius:12px;overflow:hidden;border:1px solid var(--line);box-shadow:0 6px 16px #00000022;background:#141026;position:relative}
 .trophy svg{width:100%;height:100%;display:block}
 
-/* Full-screen lock-in mode: split white top bar + horizontal divider + animation stage below */
 #lock{position:fixed;inset:0;z-index:5;overflow:hidden;display:flex;flex-direction:column;background:#0a0a12;animation:fade .35s ease;--t-accent:#16a34a}
 @keyframes fade{from{opacity:0}}
 #lock[hidden]{display:none}
@@ -42,7 +42,6 @@ form{display:flex;gap:8px}
 #lock select option{color:#18122b;background:#fff}
 #lock .go{background:#fff;color:#1b122b;border-color:#fff;box-shadow:0 8px 24px #0006}
 
-/* Solid white top header rectangle: full-height timer + corner-pinned controls */
 #topDeck{
   position:relative;z-index:6;flex:0 0 auto;
   display:grid;grid-template-columns:1fr auto 1fr;align-items:stretch;gap:16px;
@@ -142,12 +141,13 @@ form{display:flex;gap:8px}
 
 #bottomDeck{position:absolute;left:0;right:0;bottom:0;z-index:5;display:flex;flex-direction:column;align-items:center;gap:10px;padding:24px 20px calc(18px + env(safe-area-inset-bottom,0));background:linear-gradient(0deg,#05040ce0 0%,#05040c55 62%,transparent 100%);pointer-events:none}
 #bottomDeck>*{pointer-events:auto}
-#sportScore{display:inline-flex;align-items:center;gap:10px;padding:4px 12px;border-radius:999px;background:#0a0814c4;border:1px solid #ffffff24;backdrop-filter:blur(14px);font-size:.76rem;font-weight:700;letter-spacing:.05em;font-variant-numeric:tabular-nums;color:#f8fafce6;box-shadow:0 6px 18px #0006}
+#sportScore{display:inline-flex;align-items:center;gap:10px;padding:4px 13px;border-radius:999px;background:#0a0814cf;border:1px solid #ffffff28;backdrop-filter:blur(14px);font-size:.76rem;font-weight:700;letter-spacing:.04em;font-variant-numeric:tabular-nums;color:#f8fafce6;box-shadow:0 6px 18px #0006;white-space:nowrap}
 #sportScore[hidden]{display:none}
 .sc-team{display:inline-flex;align-items:center;gap:5px}
 .sc-dot{width:7px;height:7px;border-radius:999px;display:inline-block}
 .sc-sep{opacity:.38;font-weight:600}
-#scEvent{color:#fde047;font-size:.72rem;letter-spacing:.06em;margin-left:2px;transition:opacity .25s ease}
+#scEvent{color:#fde047;font-size:.72rem;letter-spacing:.05em;margin-left:2px;transition:opacity .2s ease}
+#scEvent.miss{color:#fca5a5}
 #controls{display:flex;align-items:center;justify-content:center;gap:8px;padding:6px;border-radius:15px;background:#0b0816b8;border:1px solid #ffffff28;backdrop-filter:blur(20px);box-shadow:0 14px 36px #0009}
 #controls .go,#controls #exit{min-width:116px;padding:10px 22px;font-size:.94rem;border-radius:10px;box-shadow:none}
 #soundBtn{min-width:44px;height:42px;padding:0;border-radius:10px;font-size:1.05rem;display:flex;align-items:center;justify-content:center;box-shadow:none}
@@ -187,7 +187,6 @@ form{display:flex;gap:8px}
 @keyframes spinSlow{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
 @keyframes spinMed{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
 @keyframes pulseSoft{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
-@keyframes race1{0%{offset-distance:0%}100%{offset-distance:100%}}
 @keyframes meteor{0%{transform:translate(0,0);opacity:0}8%{opacity:1}60%{opacity:.85}100%{transform:translate(-210px,130px);opacity:0}}
 @keyframes twinkle{0%,100%{opacity:.3}50%{opacity:.95}}
 @keyframes rainFall{0%{transform:translate(0,0);opacity:0}18%{opacity:.9}100%{transform:translate(-10px,95px);opacity:0}}
@@ -217,10 +216,7 @@ form{display:flex;gap:8px}
 .m5{animation-delay:-3.5s;animation-duration:3.9s}
 .tw{animation:twinkle 3.2s ease-in-out infinite}
 .tw2{animation-delay:-1.5s;animation-duration:4.1s}
-.f1-car{offset-path:path("M 102,178 L 288,178 C 344,178 352,110 314,84 C 284,64 252,82 228,68 C 198,50 180,40 128,44 C 72,48 48,74 48,118 C 48,158 68,178 102,178 Z");offset-rotate:auto;animation:race1 4.6s linear infinite}
-.f1-car2{offset-path:path("M 102,178 L 288,178 C 344,178 352,110 314,84 C 284,64 252,82 228,68 C 198,50 180,40 128,44 C 72,48 48,74 48,118 C 48,158 68,178 102,178 Z");offset-rotate:auto;animation:race1 4.92s linear infinite;animation-delay:-1.3s}
-.f1-car3{offset-path:path("M 102,178 L 288,178 C 344,178 352,110 314,84 C 284,64 252,82 228,68 C 198,50 180,40 128,44 C 72,48 48,74 48,118 C 48,158 68,178 102,178 Z");offset-rotate:auto;animation:race1 5.25s linear infinite;animation-delay:-2.7s}
-.paused .b1,.paused .b2,.paused .arm,.paused .roller,.paused .smoke,.paused .spin,.paused .spin-fast,.paused .orbit-a,.paused .orbit-b,.paused .orbit-c,.paused .pulse,.paused .spark,.paused .raindrop,.paused .data-up,.paused .pipette-drop,.paused .f1-car,.paused .f1-car2,.paused .f1-car3,.paused .meteor,.paused .tw{animation-play-state:paused}
+.paused .b1,.paused .b2,.paused .arm,.paused .roller,.paused .smoke,.paused .spin,.paused .spin-fast,.paused .orbit-a,.paused .orbit-b,.paused .orbit-c,.paused .pulse,.paused .spark,.paused .raindrop,.paused .data-up,.paused .pipette-drop,.paused .meteor,.paused .tw{animation-play-state:paused}
 .wrapping .arm,.wrapping .roller,.wrapping .spark,.wrapping .data-up,.wrapping .pipette-drop{animation:none!important}
 .wrapping .spark,.wrapping .pipette-drop{opacity:0!important}
 #houseGroundCrew{transition:opacity .6s ease,transform 1.2s ease}
@@ -274,9 +270,11 @@ form{display:flex;gap:8px}
     <div id="plant"></div>
     <section id="bottomDeck">
       <div id="sportScore" hidden>
-        <span class="sc-team"><span class="sc-dot" style="background:#3b82f6"></span><span id="scNameA">BLU</span> <span id="scValA">0</span></span>
-        <span class="sc-sep">–</span>
-        <span class="sc-team"><span id="scValB">0</span> <span id="scNameB">RED</span><span class="sc-dot" style="background:#ef4444"></span></span>
+        <span class="sc-team" id="scTeamA"><span class="sc-dot" id="scDotA" style="background:#3b82f6"></span><span id="scNameA">BLU</span> <span id="scValA">0</span></span>
+        <span class="sc-sep" id="scSep1">–</span>
+        <span class="sc-team" id="scTeamB"><span id="scValB">0</span> <span id="scNameB">RED</span><span class="sc-dot" id="scDotB" style="background:#ef4444"></span></span>
+        <span class="sc-sep" id="scSep2" hidden>·</span>
+        <span class="sc-team" id="scTeamC" hidden><span class="sc-dot" style="background:#f97316"></span><span id="scNameC">ORG</span> <span id="scValC">L1</span></span>
         <span id="scEvent" style="opacity:0"></span>
       </div>
       <div id="controls">
@@ -394,7 +392,6 @@ const G=(a,z,inner)=>`<g class="g" data-a="${a}" data-z="${z}">${inner}</g>`;
 const R=(x,y,w,h,f,a,z,rx=3)=>`<rect class="g" data-a="${a}" data-z="${z}" x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${f}"/>`;
 const C=(x,y,r,f,a,z)=>`<circle class="g" data-a="${a}" data-z="${z}" cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`;
 
-/* Common-sense context-matched overlays */
 const BUILD_CREW_IDS=new Set(["house","city","hq","bridge","court","turbine","rocketE","vault","amphi"]);
 const NATURE_CREW_IDS=new Set(["tree"]);
 const TECH_CREW_IDS=new Set(["server","neural","cpu","webapp","console","circuit"]);
@@ -563,7 +560,6 @@ function crewOverlaySVG(id){
   return "";
 }
 
-/* General Backgrounds: Cosmic Meteor Shower + Still Aesthetic Scenes */
 const meteorSVG=`
   <defs>
     <radialGradient id="cosBg" cx="50%" cy="30%" r="80%"><stop offset="0%" stop-color="#1b1440"/><stop offset="55%" stop-color="#0a091f"/><stop offset="100%" stop-color="#03030a"/></radialGradient>
@@ -643,7 +639,7 @@ const sunsetDunesSVG=`
   <path d="M0,178 Q124,142 262,176 Q342,158 400,174 L400,225 L0,225 Z" fill="#3a1216"/>
   <path d="M0,198 Q160,174 316,198 Q366,188 400,196 L400,225 L0,225 Z" fill="#1e080c"/>`;
 
-/* Formula 1 */
+const F1_PATH_D="M 102,178 L 288,178 C 344,178 352,110 314,84 C 284,64 252,82 228,68 C 198,50 180,40 128,44 C 72,48 48,74 48,118 C 48,158 68,178 102,178 Z";
 const makeF1Car=(body1,body2,wing,helmet,stripe)=>`
   <ellipse cx="-1" cy="1.8" rx="15" ry="6.2" fill="#000" opacity=".45"/>
   <rect x="-13.5" y="-7.6" width="5.6" height="3.2" rx="1" fill="#18181b" stroke="#27272a" stroke-width=".3"/>
@@ -677,6 +673,12 @@ const makeF1Car=(body1,body2,wing,helmet,stripe)=>`
   <path d="M0.1,-0.65 A1.1,1.1 0 0,1 0.1,0.65" fill="#111" opacity=".85"/>
   <line x1="3" y1="-0.3" x2="11.5" y2="-0.2" stroke="#fff" stroke-width=".45" opacity=".55"/>`;
 
+const pitMechanic=(id,x,y,helmetColor)=>`
+  <g id="${id}" transform="translate(${x},${y})">
+    <circle r="2.7" fill="#f8fafc" stroke="#1e293b" stroke-width=".6"/>
+    <circle r="1.5" fill="${helmetColor}"/>
+  </g>`;
+
 const f1SVG=`
   <defs>
     <radialGradient id="trackLawn" cx="50%" cy="50%" r="72%"><stop offset="0%" stop-color="#1e442c"/><stop offset="65%" stop-color="#132c1d"/><stop offset="100%" stop-color="#0b1a11"/></radialGradient>
@@ -688,20 +690,34 @@ const f1SVG=`
   <line x1="112" y1="203" x2="278" y2="203" stroke="#64748b" stroke-width=".7" stroke-dasharray="6 4"/>
   <path d="M 294,192 C 362,190 368,108 326,76 C 308,62 288,68 274,70" fill="none" stroke="#a69a7c" stroke-width="26" stroke-linecap="round" opacity=".32"/>
   <path d="M 96,190 C 48,188 32,158 34,112 C 36,68 62,38 118,34" fill="none" stroke="#a69a7c" stroke-width="22" stroke-linecap="round" opacity=".28"/>
-  <path d="M 110,164 L 280,164" fill="none" stroke="#222730" stroke-width="8" stroke-linecap="round"/>
-  <rect x="138" y="150" width="114" height="10" rx="1.5" fill="#1f2937" stroke="#475569" stroke-width=".6"/>
-  <path d="M 102,178 L 288,178 C 344,178 352,110 314,84 C 284,64 252,82 228,68 C 198,50 180,40 128,44 C 72,48 48,74 48,118 C 48,158 68,178 102,178 Z" fill="none" stroke="#f8fafc" stroke-width="27"/>
-  <path d="M 102,178 L 288,178 C 344,178 352,110 314,84 C 284,64 252,82 228,68 C 198,50 180,40 128,44 C 72,48 48,74 48,118 C 48,158 68,178 102,178 Z" fill="none" stroke="#dc2626" stroke-width="27" stroke-dasharray="7 7"/>
-  <path d="M 102,178 L 288,178 C 344,178 352,110 314,84 C 284,64 252,82 228,68 C 198,50 180,40 128,44 C 72,48 48,74 48,118 C 48,158 68,178 102,178 Z" fill="none" stroke="url(#asphalt)" stroke-width="22"/>
-  <path d="M 102,178 L 288,178 C 344,178 352,110 314,84 C 284,64 252,82 228,68 C 198,50 180,40 128,44 C 72,48 48,74 48,118 C 48,158 68,178 102,178 Z" fill="none" stroke="#0b0d10" stroke-width="8" opacity=".4"/>
+  <path d="M 98,176 Q 112,160 132,160 L 258,160 Q 278,160 292,176" fill="none" stroke="#1f242c" stroke-width="11" stroke-linecap="round"/>
+  <path d="M 132,160 L 258,160" fill="none" stroke="#facc15" stroke-width=".6" stroke-dasharray="4 4" opacity=".45"/>
+  <rect x="138" y="143" width="114" height="10" rx="1.5" fill="#1f2937" stroke="#475569" stroke-width=".7"/>
+  <text x="195" y="150.2" text-anchor="middle" font-size="5.2" font-weight="800" letter-spacing="1.5" fill="#94a3b8">PIT BOX</text>
+  <rect x="176" y="155.5" width="38" height="9" rx="1" fill="none" stroke="#facc15" stroke-width=".7" stroke-dasharray="2 2" opacity=".7"/>
+  <path id="f1TrackPath" d="${F1_PATH_D}" fill="none" stroke="#f8fafc" stroke-width="27"/>
+  <path d="${F1_PATH_D}" fill="none" stroke="#dc2626" stroke-width="27" stroke-dasharray="7 7"/>
+  <path d="${F1_PATH_D}" fill="none" stroke="url(#asphalt)" stroke-width="22"/>
+  <path d="${F1_PATH_D}" fill="none" stroke="#0b0d10" stroke-width="8" opacity=".4"/>
   ${[174,162,150].map((x,i)=>`<path d="M ${x},${i%2?171:180} L ${x+5},${i%2?171:180} M ${x+5},${i%2?171:180} L ${x+5},${i%2?176:185} M ${x},${i%2?176:185} L ${x+5},${i%2?176:185}" fill="none" stroke="#ffffffaa" stroke-width=".8"/>`).join("")}
   <rect x="191" y="167" width="8" height="22" fill="url(#checkers)"/>
   <rect x="193.5" y="163" width="3" height="30" fill="#cbd5e1" opacity=".85"/>
-  <g class="f1-car">${makeF1Car("#dc2626","#991b1b","#18181b","#facc15","#ef4444")}</g>
-  <g class="f1-car2">${makeF1Car("#0284c7","#0f172a","#38bdf8","#f4f4f5","#38bdf8")}</g>
-  <g class="f1-car3">${makeF1Car("#f97316","#1e293b","#0ea5e9","#e2e8f0","#facc15")}</g>`;
+  <g id="pitCrew" opacity="0">
+    ${pitMechanic("pmFL",202,154,"#facc15")}
+    ${pitMechanic("pmFR",202,167,"#facc15")}
+    ${pitMechanic("pmRL",184,154,"#facc15")}
+    ${pitMechanic("pmRR",184,167,"#facc15")}
+    <g id="pitSparks" opacity="0">
+      <circle cx="202" cy="155" r="2.1" fill="#fef08a" class="spark"/>
+      <circle cx="202" cy="166" r="2.1" fill="#38bdf8" class="spark spark2"/>
+      <circle cx="184" cy="155" r="2.1" fill="#38bdf8" class="spark spark2"/>
+      <circle cx="184" cy="166" r="2.1" fill="#fef08a" class="spark"/>
+    </g>
+  </g>
+  <g id="f1Car0" transform="translate(102,178)">${makeF1Car("#dc2626","#991b1b","#18181b","#facc15","#ef4444")}</g>
+  <g id="f1Car1" transform="translate(74,175)">${makeF1Car("#0284c7","#0f172a","#38bdf8","#f4f4f5","#38bdf8")}</g>
+  <g id="f1Car2" transform="translate(54,152)">${makeF1Car("#f97316","#1e293b","#0ea5e9","#e2e8f0","#facc15")}</g>`;
 
-/* Larger, high-contrast athlete SVG builder with safe default coordinates */
 const stickFigure=(prefix,jersey,shorts,skin,isHelmet=false,startX=200,startY=166)=>`
   <g id="${prefix}" transform="translate(${startX},${startY})">
     <ellipse id="${prefix}Sh" cx="0" cy="1" rx="8.5" ry="2.6" fill="#000" opacity=".38"/>
@@ -717,7 +733,6 @@ const stickFigure=(prefix,jersey,shorts,skin,isHelmet=false,startX=200,startY=16
     </g>
   </g>`;
 
-/* Clean Basketball Arena */
 const basketballSVG=`
   <defs>
     <linearGradient id="arenaBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#090c18"/><stop offset="65%" stop-color="#151b30"/><stop offset="100%" stop-color="#0c1020"/></linearGradient>
@@ -753,7 +768,6 @@ const basketballSVG=`
     <path d="M-4.2,0 Q0,-3.2 4.2,0 M0,-4.4 L0,4.4" fill="none" stroke="#1c1917" stroke-width=".65"/>
   </g>`;
 
-/* Clean Football Stadium */
 const footballSVG=`
   <defs>
     <linearGradient id="fbSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#070d1e"/><stop offset="62%" stop-color="#132240"/><stop offset="100%" stop-color="#1e3a5f"/></linearGradient>
@@ -928,7 +942,7 @@ function draw(){
   $("dayname").textContent=new Date(sel+"T12:00").toLocaleDateString("en-US",{weekday:"long",month:"short",day:"numeric"});
   const list=data.builds||[];
   if(!list.length){$("garden").textContent="Complete a focus session to save your first build."}
-  else{$("garden").replaceChildren(...list.slice(-18).map(b=>{const item=findBuildById(b.id||b);const d=document.createElement("div");d.className="trophy";d.title=item.name;d.innerHTML=`<svg viewBox="${item.vb||"0 0 240 240"}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${item.svg}</svg>`;return d}))}
+  else{$("garden").replaceChildren(...list.slice(-18).map((b,n)=>{const item=findBuildById(b.id||b);const d=document.createElement("div");d.className="trophy";d.title=item.name;d.innerHTML=`<svg viewBox="${item.vb||"0 0 240 240"}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${item.svg.replace(/id="([^"]+)"/g,`id="$1-t${n}"`).replace(/url\(#([^)]+)\)/g,`url(#$1-t${n})`)}</svg>`;return d}))}
   const todayKey=key(new Date());
   const todayTasks=data.tasks[todayKey]||[];
   const leftCount=todayTasks.filter(t=>!t.d).length;
@@ -946,25 +960,72 @@ $("prev").onclick=()=>{view.setMonth(view.getMonth()-1);draw()};$("next").onclic
 
 /* Live Animation Engine */
 let sportTime=0,lastFrame=performance.now();
-let bbScoreA=0,bbScoreB=0,bbPlayIdx=-1,bbOffenseBlue=Math.random()<0.5,bbPts=Math.random()<0.45?3:2,bbScored=false;
-let fbScoreA=0,fbScoreB=0,fbPlayIdx=-1,fbOffenseHome=Math.random()<0.5,fbScored=false;
+
+/* Basketball State */
+let bbScoreA=0,bbScoreB=0,bbPlayIdx=-1,bbOffenseBlue=true,bbPts=2,bbWillMake=true,bbRebBlue=true,bbScored=false;
+
+/* Football State */
+let fbScoreA=0,fbScoreB=0,fbPlayIdx=-1,fbOffenseHome=true,fbPlayType="pass",fbWillMake=true,fbScored=false;
+
+/* F1 State */
+const F1_NAMES=["RED","BLU","ORG"];
+let f1Cars=[
+  {s:0.02,spd:0.205,lap:1,state:"track",pitT:0,nextPitLap:3},
+  {s:0.96,spd:0.196,lap:1,state:"track",pitT:0,nextPitLap:4},
+  {s:0.89,spd:0.188,lap:1,state:"track",pitT:0,nextPitLap:5}
+];
+let f1PitActiveIdx=-1,f1EventText="",f1EventTimer=0;
+
 const setAttr=(id,k,v)=>{const e=document.getElementById(id);if(e)e.setAttribute(k,v)};
-const setTxt=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v};
+const setTxt=(id,v)=>{const e=document.getElementById(id);if(e&&e.textContent!==String(v))e.textContent=v};
+const setEvent=(text,isMiss=false,op=1)=>{
+  const ev=$("scEvent");if(!ev)return;
+  if(ev.textContent!==text)ev.textContent=text;
+  ev.classList.toggle("miss",!!isMiss);
+  ev.style.opacity=String(op);
+};
+
+function makeDot(bg){
+  const s=document.createElement("span");
+  s.className="sc-dot";
+  s.style.background=bg;
+  return s;
+}
 function syncScoreboardUI(){
   const id=brk?"":currentItem().id;
   const pill=$("sportScore");
-  if(id==="basketball"){
+  const isF1=(id==="f1"||id==="f1e");
+  const isBB=(id==="basketball");
+  const isFB=(id==="football");
+  if(isBB||isFB){
     pill.hidden=false;
-    setTxt("scNameA","BLU");setTxt("scNameB","RED");
-    setTxt("scValA",bbScoreA);setTxt("scValB",bbScoreB);
-  }else if(id==="football"){
+    $("scSep1").textContent="–";
+    $("scSep2").hidden=true;
+    $("scTeamC").hidden=true;
+    $("scDotA").style.background="#3b82f6";
+    setTxt("scNameA",isBB?"BLU":"HOME");
+    setTxt("scValA",isBB?bbScoreA:fbScoreA);
+    const valB=document.createElement("span");valB.id="scValB";valB.textContent=String(isBB?bbScoreB:fbScoreB);
+    const nameB=document.createElement("span");nameB.id="scNameB";nameB.textContent=isBB?"RED":"AWAY";
+    const dotB=makeDot("#ef4444");dotB.id="scDotB";
+    $("scTeamB").replaceChildren(valB,document.createTextNode(" "),nameB,dotB);
+  }else if(isF1){
     pill.hidden=false;
-    setTxt("scNameA","HOME");setTxt("scNameB","AWAY");
-    setTxt("scValA",fbScoreA);setTxt("scValB",fbScoreB);
+    $("scSep1").textContent="·";
+    $("scSep2").hidden=false;
+    $("scTeamC").hidden=false;
+    $("scDotA").style.background="#ef4444";
+    setTxt("scNameA","RED");setTxt("scValA","L"+f1Cars[0].lap);
+    const dotB=makeDot("#3b82f6");dotB.id="scDotB";
+    const nameB=document.createElement("span");nameB.id="scNameB";nameB.textContent="BLU";
+    const valB=document.createElement("span");valB.id="scValB";valB.textContent="L"+f1Cars[1].lap;
+    $("scTeamB").replaceChildren(dotB,nameB,document.createTextNode(" "),valB);
+    setTxt("scNameC","ORG");setTxt("scValC","L"+f1Cars[2].lap);
   }else{
     pill.hidden=true;
   }
 }
+
 function posePlayer(p,x,y,jump,laX,laY,raX,raY,llX,rlX){
   setAttr(p,"transform",`translate(${x.toFixed(1)},${y.toFixed(1)})`);
   setAttr(p+"Body","transform",`translate(0,${(-jump).toFixed(1)}) scale(1.12)`);
@@ -977,77 +1038,171 @@ function paintFBTeam(p,jersey,pants,helmet){
   setAttr(p+"Pants","fill",pants);
   setAttr(p+"Head","fill",helmet);
 }
-function positionSportsFrame(){
-  const svg=$("plant");
-  const ev=$("scEvent");
-  if(svg.querySelector("#bbBall")){
-    const cycle=5.4,playIdx=Math.floor(sportTime/cycle),t=(sportTime%cycle)/cycle;
+
+function positionF1Frame(dt){
+  const path=document.getElementById("f1TrackPath");
+  if(!path)return;
+  const len=path.getTotalLength();
+  if(f1EventTimer>0){
+    f1EventTimer=Math.max(0,f1EventTimer-dt);
+    if(f1EventTimer===0)setEvent("",false,0);
+  }
+  f1Cars.forEach((c,idx)=>{
+    let x=102,y=178,deg=0;
+    if(c.state==="track"){
+      const prevS=c.s;
+      c.s=(c.s+c.spd*dt)%1;
+      const finishS=0.088;
+      if(prevS<finishS&&c.s>=finishS){
+        c.lap++;
+        setTxt(idx===0?"scValA":(idx===1?"scValB":"scValC"),"L"+c.lap);
+      }
+      if(c.lap>=c.nextPitLap&&f1PitActiveIdx===-1&&prevS>0.97&&c.s<=0.04){
+        c.state="pit";
+        c.pitT=0;
+        f1PitActiveIdx=idx;
+        f1EventText=F1_NAMES[idx]+" PIT IN";
+        f1EventTimer=2.0;
+        setEvent(f1EventText,false,1);
+      }
+      const pt=path.getPointAtLength(c.s*len);
+      const pt2=path.getPointAtLength(((c.s+0.008)%1)*len);
+      x=pt.x;y=pt.y;deg=Math.atan2(pt2.y-pt.y,pt2.x-pt.x)*180/Math.PI;
+    }else if(c.state==="pit"){
+      c.pitT+=dt;
+      const crew=document.getElementById("pitCrew");
+      const sparks=document.getElementById("pitSparks");
+      if(c.pitT<1.1){
+        const u=c.pitT/1.1;
+        const ease=1-Math.pow(1-u,2);
+        x=102+(195-102)*ease;
+        y=178+(160-178)*Math.sin(u*Math.PI*0.5);
+        deg=-14*(1-u);
+      }else if(c.pitT<3.1){
+        x=195;y=160;deg=0;
+        const u=(c.pitT-1.1)/2.0;
+        const out=u<0.22?u/0.22:(u>0.78?(1-u)/0.22:1);
+        const changing=u>=0.22&&u<=0.78;
+        if(crew)crew.setAttribute("opacity",out.toFixed(2));
+        if(sparks)sparks.setAttribute("opacity",changing?"1":"0");
+        const off=(1-out)*6;
+        setAttr("pmFL","transform",`translate(202,${(154-off).toFixed(1)})`);
+        setAttr("pmFR","transform",`translate(202,${(166+off).toFixed(1)})`);
+        setAttr("pmRL","transform",`translate(184,${(154-off).toFixed(1)})`);
+        setAttr("pmRR","transform",`translate(184,${(166+off).toFixed(1)})`);
+        if(changing)setEvent(F1_NAMES[idx]+" BOX · TYRES",false,1);
+      }else if(c.pitT<4.2){
+        if(crew)crew.setAttribute("opacity","0");
+        if(sparks)sparks.setAttribute("opacity","0");
+        const u=(c.pitT-3.1)/1.1;
+        const ease=u*u;
+        x=195+(288-195)*u;
+        y=160+(178-160)*ease;
+        deg=14*(1-u);
+      }else{
+        c.state="track";
+        c.s=0.176;
+        c.nextPitLap=c.lap+3+Math.floor(Math.random()*2);
+        f1PitActiveIdx=-1;
+        setEvent(F1_NAMES[idx]+" OUT · FRESH",false,1);
+        f1EventTimer=1.6;
+        const pt=path.getPointAtLength(c.s*len);
+        const pt2=path.getPointAtLength(((c.s+0.008)%1)*len);
+        x=pt.x;y=pt.y;deg=Math.atan2(pt2.y-pt.y,pt2.x-pt.x)*180/Math.PI;
+      }
+    }
+    setAttr("f1Car"+idx,"transform",`translate(${x.toFixed(1)},${y.toFixed(1)}) rotate(${deg.toFixed(1)})`);
+  });
+}
+
+function positionSportsFrame(dt=0){
+  /* Basketball */
+  if(document.getElementById("bbBall")){
+    const cycle=5.6,playIdx=Math.floor(sportTime/cycle),t=(sportTime%cycle)/cycle;
     if(playIdx!==bbPlayIdx){
       bbPlayIdx=playIdx;
-      bbOffenseBlue=Math.random()<0.5;
-      bbPts=Math.random()<0.45?3:2;
+      bbOffenseBlue=playIdx===0?true:(Math.random()<0.5);
+      bbPts=Math.random()<0.42?3:2;
+      bbWillMake=Math.random()<0.62;
+      bbRebBlue=Math.random()<0.5;
       bbScored=false;
     }
     const blueOffense=bbOffenseBlue;
     if(!bbScored&&t>0.72){
       bbScored=true;
-      if(blueOffense)bbScoreA+=bbPts;else bbScoreB+=bbPts;
-      setTxt("scValA",bbScoreA);setTxt("scValB",bbScoreB);
+      if(bbWillMake){
+        if(blueOffense)bbScoreA+=bbPts;else bbScoreB+=bbPts;
+        setTxt("scValA",bbScoreA);setTxt("scValB",bbScoreB);
+      }
     }
     const dir=blueOffense?1:-1;
     const startX=blueOffense?208:192,shootX=blueOffense?(bbPts===3?242:278):(bbPts===3?158:122),rimX=blueOffense?355.5:44.5,rimY=96;
     const sh=blueOffense?"bbP1":"bbP2",df=blueOffense?"bbP2":"bbP1",w1=blueOffense?"bbP3":"bbP4",w2=blueOffense?"bbP4":"bbP3";
     let sx=startX,sj=0,dx=shootX+dir*22,dj=0,bx=startX,by=132,laX=-9,laY=-18,raX=10*dir,raY=-16,sStride=0;
-    if(t<0.38){
-      const u=t/0.38;
+    let w1x=blueOffense?150:250,w1j=0,w2x=blueOffense?296:104,w2j=0;
+    if(t<0.36){
+      const u=t/0.36;
       sx=startX+(shootX-startX)*u;
       dx=sx+dir*24;
       sStride=Math.sin(u*Math.PI*6)*5;
       const dribble=Math.abs(Math.sin(u*Math.PI*5));
       bx=sx+dir*10;by=146-dribble*22;
       raX=dir*9;raY=-15+dribble*5;
-    }else if(t<0.48){
-      const u=(t-0.38)/0.1;
+      setEvent("",false,0);
+    }else if(t<0.46){
+      const u=(t-0.36)/0.1;
       sx=shootX;sj=Math.sin(u*Math.PI*0.5)*16;
       dx=shootX+dir*20;dj=Math.sin(u*Math.PI*0.5)*13;
       bx=sx+dir*3;by=160-sj-39;
       raX=dir*4;raY=-39;laX=-dir*3;laY=-36;
-    }else if(t<0.74){
-      const u=(t-0.48)/0.26;
+    }else if(t<0.72){
+      const u=(t-0.46)/0.26;
       sx=shootX;sj=Math.max(0,(1-u*1.7)*16);
       dx=shootX+dir*20;dj=Math.max(0,(1-u*1.6)*13);
       const rx0=shootX+dir*3,ry0=160-16-39;
-      bx=rx0+(rimX-rx0)*u;
+      const targetX=bbWillMake?rimX:(rimX-dir*4);
+      bx=rx0+(targetX-rx0)*u;
       by=ry0+(rimY-ry0)*u-Math.sin(u*Math.PI)*(bbPts===3?62:52);
       raX=dir*6;raY=-38;laX=-dir*3;laY=-33;
-    }else if(t<0.86){
-      const u=(t-0.74)/0.12;
+    }else if(t<0.88){
+      const u=(t-0.72)/0.16;
       sx=shootX;dx=shootX+dir*20;
-      bx=rimX;by=rimY+u*50;
-      const netId=blueOffense?"bbNetR":"bbNetL";
-      const wobble=Math.sin(u*Math.PI*3)*2.2;
-      setAttr(netId,"transform",`translate(${wobble.toFixed(1)},0)`);
-      if(ev){ev.textContent=(blueOffense?"BLU ":"RED ")+"+"+bbPts;ev.style.opacity="1"}
+      if(bbWillMake){
+        bx=rimX;by=rimY+Math.min(1,u*1.3)*50;
+        const netId=blueOffense?"bbNetR":"bbNetL";
+        setAttr(netId,"transform",`translate(${(Math.sin(u*Math.PI*3)*2.2).toFixed(1)},0)`);
+        setEvent((blueOffense?"BLU ":"RED ")+"+"+bbPts,false,1);
+      }else{
+        const rebTargetX=rimX-dir*56;
+        bx=(rimX-dir*4)+(rebTargetX-(rimX-dir*4))*u;
+        by=rimY+u*34-Math.sin(u*Math.PI)*24;
+        if(bbRebBlue===blueOffense){sx=rebTargetX;sj=Math.sin(u*Math.PI)*18}
+        else{dx=rebTargetX;dj=Math.sin(u*Math.PI)*18}
+        setEvent("MISS · REB "+(bbRebBlue?"BLU":"RED"),true,1);
+      }
     }else{
-      const u=(t-0.86)/0.14;
+      const u=(t-0.88)/0.12;
       sx=shootX+(startX-shootX)*u;dx=sx+dir*22;
       bx=rimX+(sx-rimX)*u;by=146-Math.abs(Math.sin(u*Math.PI*2))*10;
       setAttr("bbNetR","transform","translate(0,0)");
       setAttr("bbNetL","transform","translate(0,0)");
-      if(ev)ev.style.opacity=String(Math.max(0,1-u*1.8));
+      setEvent(bbWillMake?((blueOffense?"BLU ":"RED ")+"+"+bbPts):("MISS · REB "+(bbRebBlue?"BLU":"RED")),!bbWillMake,Math.max(0,1-u*1.6));
     }
-    if(t<0.74&&ev)ev.style.opacity="0";
     posePlayer(sh,sx,162,sj,laX,laY,raX,raY,-3+sStride,3-sStride);
     posePlayer(df,dx,162,dj,-dir*7,-26-dj*0.2,dir*7,-24,-3-sStride*0.7,3+sStride*0.7);
-    posePlayer(w1,blueOffense?150:250,158,0,-7,-19,8,-19,-3,3);
-    posePlayer(w2,blueOffense?296:104,158,0,-7,-21,8,-21,-3,3);
+    posePlayer(w1,w1x,158,w1j,-7,-19,8,-19,-3,3);
+    posePlayer(w2,w2x,158,w2j,-7,-21,8,-21,-3,3);
     setAttr("bbBall","transform",`translate(${bx.toFixed(1)},${by.toFixed(1)}) rotate(${(sportTime*240).toFixed(0)})`);
   }
-  if(svg.querySelector("#fbBall")){
+
+  /* Football (Pass TD / Incomplete Pass / FG Good / FG Miss — ALL 4 players actively moving) */
+  if(document.getElementById("fbBall")){
     const cycle=5.6,playIdx=Math.floor(sportTime/cycle),t=(sportTime%cycle)/cycle;
     if(playIdx!==fbPlayIdx){
       fbPlayIdx=playIdx;
-      fbOffenseHome=Math.random()<0.5;
+      fbOffenseHome=playIdx===0?true:(Math.random()<0.5);
+      fbPlayType=playIdx===0?"pass":(Math.random()<0.35?"fg":"pass");
+      fbWillMake=fbPlayType==="fg"?(Math.random()<0.68):(Math.random()<0.70);
       fbScored=false;
       setAttr("fbPlayLayer","transform",fbOffenseHome?"":"translate(400,0) scale(-1,1)");
       if(fbOffenseHome){
@@ -1062,65 +1217,138 @@ function positionSportsFrame(){
         paintFBTeam("fbDL","#2563eb","#f8fafc","#1d4ed8");
       }
     }
+    const teamTag=fbOffenseHome?"HOME":"AWAY";
     if(!fbScored&&t>0.72){
       fbScored=true;
-      if(fbOffenseHome)fbScoreA+=7;else fbScoreB+=7;
-      setTxt("scValA",fbScoreA);setTxt("scValB",fbScoreB);
+      if(fbWillMake){
+        const pts=fbPlayType==="fg"?3:7;
+        if(fbOffenseHome)fbScoreA+=pts;else fbScoreB+=pts;
+        setTxt("scValA",fbScoreA);setTxt("scValB",fbScoreB);
+      }
     }
-    let qbx=110,wrx=168,dbx=196,dlx=148,bx=118,by=140,rot=0,qraX=10,qraY=-22,wStride=0;
-    if(t<0.28){
-      const u=t/0.28;
-      qbx=110-u*22;dlx=148-u*42;
-      wrx=168+u*72;dbx=196+u*64;
-      wStride=Math.sin(u*Math.PI*6)*5.5;
-      bx=qbx+8;by=164-24;
-      qraX=8;qraY=-24;
-    }else if(t<0.36){
-      const u=(t-0.28)/0.08;
-      qbx=88;dlx=106-u*4;
-      wrx=240+u*22;dbx=260+u*18;
-      wStride=Math.sin(u*Math.PI*2)*5.5;
-      bx=qbx-6;by=164-33;
-      qraX=-9;qraY=-32;
-    }else if(t<0.68){
-      const u=(t-0.36)/0.32;
-      qbx=88;dlx=102;
-      wrx=262+u*82;dbx=278+u*64;
-      wStride=Math.sin(u*Math.PI*7)*5.5;
-      const sx0=86,sy0=132,tx=344,ty=134;
-      bx=sx0+(tx-sx0)*u;
-      by=sy0+(ty-sy0)*u-Math.sin(u*Math.PI)*52;
-      rot=(u-0.5)*50;
-      qraX=10;qraY=-30;
-    }else if(t<0.86){
-      const u=(t-0.68)/0.18;
-      qbx=88;dlx=102;
-      wrx=344+u*12;dbx=342-u*4;
-      bx=wrx+6;by=164-38-Math.sin(u*Math.PI)*4;
-      if(ev){ev.textContent=(fbOffenseHome?"HOME":"AWAY")+" TD +7";ev.style.opacity="1"}
-      posePlayer("fbWR",wrx,164,Math.abs(Math.sin(u*Math.PI*2))*8,-7,-38,7,-38,-3,3);
+    if(fbPlayType==="fg"){
+      let qbx=160,wrx=196,dbx=250,dlx=236,dbj=0,dlj=0,bx=222,by=156,rot=0,qrlX=3,kLeg=0,rushS=0;
+      if(t<0.30){
+        /* Snap flies back to holder while kicker runs up and defenders rush */
+        const u=t/0.30;
+        qbx=160+u*28;
+        kLeg=Math.sin(u*Math.PI*4)*5;
+        rushS=Math.sin(u*Math.PI*5)*4.5;
+        dbx=250-u*26;dlx=236-u*24;
+        bx=222+(196-222)*u;by=156+u*6-Math.sin(u*Math.PI)*10;
+        setEvent("",false,0);
+      }else if(t<0.40){
+        /* Kicker swings leg through; defenders jump to try to block */
+        const u=(t-0.30)/0.10;
+        qbx=188+u*8;qrlX=12;
+        dbx=224-u*8;dlx=212-u*8;
+        dbj=Math.sin(u*Math.PI)*12;dlj=Math.sin(u*Math.PI)*10;
+        bx=196+u*10;by=162-u*12;
+      }else if(t<0.74){
+        /* Ball arcs toward yellow uprights */
+        const u=(t-0.40)/0.34;
+        qbx=196;dbx=216;dlx=204;
+        dbj=Math.max(0,(1-u*3)*10);dlj=Math.max(0,(1-u*3)*8);
+        const targetX=fbWillMake?372:360;
+        const targetY=fbWillMake?84:68;
+        bx=206+(targetX-206)*u;
+        by=150+(targetY-150)*u-Math.sin(u*Math.PI)*50;
+        rot=u*720;
+      }else if(t<0.88){
+        const u=(t-0.74)/0.14;
+        qbx=196;dbx=216+u*14;dlx=204+u*14;
+        if(fbWillMake){
+          bx=372+u*16;by=84+u*40;
+          setEvent(teamTag+" FG +3",false,1);
+        }else{
+          bx=360-u*18;by=68+u*76;
+          setEvent(teamTag+" FG MISS",true,1);
+        }
+      }else{
+        const u=(t-0.88)/0.12;
+        qbx=196-u*36;dbx=230+u*20;dlx=218+u*18;
+        bx=222;by=156;
+        setEvent(fbWillMake?(teamTag+" FG +3"):(teamTag+" FG MISS"),!fbWillMake,Math.max(0,1-u*1.8));
+      }
+      posePlayer("fbQB",qbx,164,0,-8,-20,8,-20,-3,qrlX+kLeg);
+      posePlayer("fbWR",wrx,164,0,-5,-12,5,-12,-3,3);
+      posePlayer("fbDB",dbx,164,dbj,-7,-34,7,-34,-3+rushS,3-rushS);
+      posePlayer("fbDL",dlx,164,dlj,-7,-32,7,-32,-3-rushS,3+rushS);
+      setAttr("fbBall","transform",`translate(${bx.toFixed(1)},${by.toFixed(1)}) rotate(${rot.toFixed(1)})`);
     }else{
-      const u=(t-0.86)/0.14;
-      qbx=88+u*22;dlx=102+u*46;wrx=356+(168-356)*u;dbx=338+(196-338)*u;
-      bx=qbx+8;by=140;
-      if(ev)ev.style.opacity=String(Math.max(0,1-u*2));
+      let qbx=110,wrx=168,dbx=196,dlx=148,bx=118,by=140,rot=0,qraX=10,qraY=-22,wStride=0;
+      if(t<0.28){
+        const u=t/0.28;
+        qbx=110-u*22;dlx=148-u*42;
+        wrx=168+u*72;dbx=196+u*64;
+        wStride=Math.sin(u*Math.PI*6)*5.5;
+        bx=qbx+8;by=164-24;
+        qraX=8;qraY=-24;
+        setEvent("",false,0);
+      }else if(t<0.36){
+        const u=(t-0.28)/0.08;
+        qbx=88;dlx=106-u*4;
+        wrx=240+u*22;dbx=260+u*18;
+        wStride=Math.sin(u*Math.PI*2)*5.5;
+        bx=qbx-6;by=164-33;
+        qraX=-9;qraY=-32;
+      }else if(t<0.68){
+        const u=(t-0.36)/0.32;
+        qbx=88;dlx=102;
+        wrx=262+u*82;dbx=278+u*64;
+        wStride=Math.sin(u*Math.PI*7)*5.5;
+        const sx0=86,sy0=132,tx=fbWillMake?344:354,ty=fbWillMake?134:152;
+        bx=sx0+(tx-sx0)*u;
+        by=sy0+(ty-sy0)*u-Math.sin(u*Math.PI)*52;
+        rot=(u-0.5)*50;
+        qraX=10;qraY=-30;
+      }else if(t<0.86){
+        const u=(t-0.68)/0.18;
+        qbx=88;dlx=102;
+        wrx=344+u*12;dbx=342-u*4;
+        if(fbWillMake){
+          bx=wrx+6;by=164-38-Math.sin(u*Math.PI)*4;
+          setEvent(teamTag+" TD +7",false,1);
+          posePlayer("fbWR",wrx,164,Math.abs(Math.sin(u*Math.PI*2))*8,-7,-38,7,-38,-3,3);
+        }else{
+          bx=354+u*12;
+          by=162-Math.abs(Math.sin(u*Math.PI*2))*8;
+          rot=u*140;
+          setEvent("INCOMPLETE",true,1);
+          posePlayer("fbWR",wrx,164,0,-8,-18,8,-20,-3,3);
+        }
+      }else{
+        const u=(t-0.86)/0.14;
+        qbx=88+u*22;dlx=102+u*46;wrx=356+(168-356)*u;dbx=338+(196-338)*u;
+        bx=qbx+8;by=140;
+        setEvent(fbWillMake?(teamTag+" TD +7"):"INCOMPLETE",!fbWillMake,Math.max(0,1-u*2));
+      }
+      posePlayer("fbQB",qbx,164,0,-7,-18,qraX,qraY,-3,3);
+      if(t<0.68||t>=0.86)posePlayer("fbWR",wrx,164,0,-6,-20,9,-27,-3+wStride,3-wStride);
+      posePlayer("fbDB",dbx,164,0,-7,-21,7,-21,-3-wStride,3+wStride);
+      posePlayer("fbDL",dlx,164,0,-8,-20,8,-20,-3,3);
+      setAttr("fbBall","transform",`translate(${bx.toFixed(1)},${by.toFixed(1)}) rotate(${rot.toFixed(1)})`);
     }
-    if(t<0.68&&ev)ev.style.opacity="0";
-    posePlayer("fbQB",qbx,164,0,-7,-18,qraX,qraY,-3,3);
-    if(t<0.68||t>=0.86)posePlayer("fbWR",wrx,164,0,-6,-20,9,-27,-3+wStride,3-wStride);
-    posePlayer("fbDB",dbx,164,0,-7,-21,7,-21,-3-wStride,3+wStride);
-    posePlayer("fbDL",dlx,164,0,-8,-20,8,-20,-3,3);
-    setAttr("fbBall","transform",`translate(${bx.toFixed(1)},${by.toFixed(1)}) rotate(${rot.toFixed(1)})`);
   }
+
+  positionF1Frame(dt);
 }
+
 function resetSports(){
   sportTime=0;
-  bbScoreA=0;bbScoreB=0;bbPlayIdx=-1;bbOffenseBlue=Math.random()<0.5;bbPts=Math.random()<0.45?3:2;bbScored=false;
-  fbScoreA=0;fbScoreB=0;fbPlayIdx=-1;fbOffenseHome=Math.random()<0.5;fbScored=false;
-  const ev=$("scEvent");if(ev){ev.textContent="";ev.style.opacity="0"}
-  positionSportsFrame();
+  bbScoreA=0;bbScoreB=0;bbPlayIdx=-1;bbOffenseBlue=true;bbPts=2;bbWillMake=true;bbRebBlue=true;bbScored=false;
+  fbScoreA=0;fbScoreB=0;fbPlayIdx=-1;fbOffenseHome=true;fbPlayType="pass";fbWillMake=true;fbScored=false;
+  f1Cars=[
+    {s:0.02,spd:0.205,lap:1,state:"track",pitT:0,nextPitLap:3},
+    {s:0.96,spd:0.196,lap:1,state:"track",pitT:0,nextPitLap:4},
+    {s:0.89,spd:0.188,lap:1,state:"track",pitT:0,nextPitLap:5}
+  ];
+  f1PitActiveIdx=-1;f1EventText="";f1EventTimer=0;
+  setEvent("",false,0);
   syncScoreboardUI();
+  positionSportsFrame(0);
 }
+
 function tickLivingCrew(p,remSec){
   const crew=document.getElementById("livingCrew");
   const isWrapping=remSec<=3.0;
@@ -1223,17 +1451,18 @@ function tickLivingCrew(p,remSec){
     }
   }
 }
+
 function tickSports(now){
   requestAnimationFrame(tickSports);
   try{
     const dt=Math.min(0.05,(now-lastFrame)/1000);lastFrame=now;
-    if($("lock").hidden||!end)return;
+    if($("lock").hidden||(!end&&left!==lenSec))return;
     sportTime+=dt;
-    const remSec=Math.max(0,(end-Date.now())/1000);
+    const remSec=end?Math.max(0,(end-Date.now())/1000):left;
     const p=Math.min(1,Math.max(0,1-remSec/Math.max(1,lenSec)));
     tickLivingCrew(p,remSec);
-    positionSportsFrame();
-  }catch(e){}
+    positionSportsFrame(dt);
+  }catch(e){console.error(e)}
 }
 requestAnimationFrame(tickSports);
 
@@ -1268,8 +1497,7 @@ function show(){
     $("plant").innerHTML='<svg viewBox="'+(brk?"0 0 400 225":(item.vb||"0 0 240 240"))+'" preserveAspectRatio="'+(brk?"xMidYMid meet":(item.fit||"xMidYMid meet"))+'" aria-hidden="true">'+(brk?'':(item.svg+crewOverlaySVG(item.id)))+'</svg>';
     resetSports();
   }
-  syncScoreboardUI();
-  $("plant").classList.toggle("paused",!end);
+  $("plant").classList.toggle("paused",!end&&left!==lenSec);
   $("plant").querySelectorAll(".g").forEach(e=>{
     const a=+e.dataset.a,z=+e.dataset.z,v=z>a?Math.min(1,Math.max(0,(p-a)/(z-a))):1;
     e.style.transform="scale("+v+")";e.style.opacity=v>0?1:0;
@@ -1308,6 +1536,7 @@ $("brk").onclick=()=>setLenSec(methodBreakSec,true);
 $("subject").onchange=()=>{try{localStorage.setItem("lockin-subj",$("subject").value)}catch(e){}populateKinds($("subject").value,0)};
 $("kind").onchange=()=>{drawn="";show()};
 [15,25,50].forEach(v=>$("mins").append(el("button",v+" min",()=>{activeMethod="custom";$("method").value="custom";$("methodNote").textContent=METHODS.custom.desc;setLenSec(v*60,false)})));
+
 function togglePlay(){
   if(end){
     left=Math.max(0,Math.ceil((end-Date.now())/1000));
@@ -1316,6 +1545,7 @@ function togglePlay(){
   }else{
     if(!left)left=lenSec;
     end=Date.now()+left*1000;
+    lastFrame=performance.now();
     $("done").hidden=true;
     document.querySelector("#lock details").open=false;
     syncWakeLock(true);
@@ -1323,9 +1553,13 @@ function togglePlay(){
   show();
 }
 $("play").onclick=togglePlay;
+
+let alarmCtx;
+function unlockAlarm(){try{alarmCtx=alarmCtx||new(window.AudioContext||window.webkitAudioContext)();alarmCtx.resume()}catch(e){}return alarmCtx}
+["pointerdown","keydown"].forEach(t=>document.addEventListener(t,unlockAlarm));
 function playAlarm(){
   try{
-    const c=new(window.AudioContext||window.webkitAudioContext)();
+    const c=unlockAlarm();
     [523.25,659.25,783.99,987.77].forEach((freq,i)=>{
       const o=c.createOscillator(),g=c.createGain();
       o.type="sine";o.frequency.value=freq;
@@ -1336,10 +1570,9 @@ function playAlarm(){
       o.connect(g);g.connect(c.destination);
       o.start(t);o.stop(t+1.9);
     });
-    setTimeout(()=>c.close(),3600);
   }catch(e){}
 }
-function exitLock(){$("lock").hidden=true;$("done").hidden=true;if(end)left=Math.max(0,Math.ceil((end-Date.now())/1000));end=0;syncWakeLock(false);stopNoise();$("noise").value="";document.title=BASE_TITLE;show();if(document.fullscreenElement)document.exitFullscreen()}
+function exitLock(){$("lock").hidden=true;$("done").hidden=true;document.querySelector("#lock details").open=false;if(end)left=Math.max(0,Math.ceil((end-Date.now())/1000));end=0;syncWakeLock(false);stopNoise();$("noise").value="";document.title=BASE_TITLE;show();if(document.fullscreenElement)document.exitFullscreen()}
 $("closeDone").onclick=()=>{$("done").hidden=true};
 $("repBtn").onclick=()=>{setLenSec(brk?methodBreakSec:lastFocusSec,brk);end=Date.now()+left*1000;document.querySelector("#lock details").open=false;syncWakeLock(true);show()};
 $("cofBtn").onclick=()=>{setLenSec(methodBreakSec,true);end=Date.now()+left*1000;document.querySelector("#lock details").open=false;syncWakeLock(true);show()};
@@ -1348,6 +1581,15 @@ $("shareBtn").onclick=async()=>{
   try{await navigator.clipboard.writeText(msg);$("shareBtn").textContent="Copied!";setTimeout(()=>$("shareBtn").textContent="Copy streak summary",1800)}catch(e){$("shareBtn").textContent=msg}
 };
 $("exitBtn").onclick=exitLock;
+
+document.addEventListener("pointerdown",e=>{
+  if($("lock").hidden)return;
+  const det=document.querySelector("#lock details");
+  if(!det||!det.open)return;
+  if(!det.contains(e.target)&&!$("gear").contains(e.target)){
+    det.open=false;
+  }
+});
 
 document.addEventListener("keydown",e=>{
   if($("lock").hidden)return;
@@ -1386,7 +1628,8 @@ setInterval(()=>{
   }
   show();
 },250);
-$("gear").onclick=()=>{const d=document.querySelector("#lock details");d.open=!d.open};
+$("gear").onclick=e=>{e.stopPropagation();const d=document.querySelector("#lock details");d.open=!d.open};
+
 function stopNoise(){if(audio){audio.close();audio=null}}
 function play(type){
   stopNoise();if(!type){$("soundBtn").textContent="🔇";return}
